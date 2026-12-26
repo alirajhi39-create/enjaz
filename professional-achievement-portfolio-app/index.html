@@ -1,0 +1,1411 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ملف الإنجاز المهني للمعلم — وزارة التعليم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   ملف الإنجاز المهني — هوية بصرية رسمية
+   ========================================================= */
+:root{
+  --green-900:#052a22;
+  --green-800:#083f34;
+  --green-700:#0f5d4b;
+  --green-600:#15705c;
+  --green-100:#e3ede8;
+  --green-50:#eef3f1;
+  --gold-700:#a5822f;
+  --gold-600:#b8933d;
+  --gold-500:#c9a44c;
+  --gold-400:#e0c077;
+  --gold-200:#f0e0b6;
+  --gold-100:#f7edd3;
+  --border:#d8e2dd;
+  --card:#ffffff;
+  --text:#20302b;
+  --muted:#657a72;
+  --danger:#a3231f;
+  --radius:16px;
+  --shadow-sm:0 1px 2px rgba(8,63,52,.07), 0 3px 10px rgba(8,63,52,.05);
+  --shadow-md:0 2px 6px rgba(8,63,52,.07), 0 14px 34px rgba(8,63,52,.09);
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  font-family:"Noto Kufi Arabic","Segoe UI","Tahoma",sans-serif;
+  font-size:15.5px;line-height:1.85;color:var(--text);
+  background:
+    radial-gradient(90% 60% at 100% -5%, rgba(21,112,92,.10), transparent 60%),
+    radial-gradient(70% 50% at 0% 0%, rgba(201,164,76,.13), transparent 55%),
+    linear-gradient(180deg,#f5f9f7, var(--green-50) 340px, var(--green-50));
+  background-attachment:fixed;
+  overflow-wrap:anywhere;word-break:break-word;
+}
+h1,h2,h3,h4,p,li,td,th,summary,label,div,span,a,button,input,textarea{overflow-wrap:anywhere;}
+a{color:var(--green-700);}
+::selection{background:var(--gold-200);}
+
+/* ================= شعار وزارة التعليم (SVG) ================= */
+.logo{display:block;}
+.logo-lg{width:132px;height:100px;}
+.logo-md{width:95px;height:72px;}
+.logo-sm{width:66px;height:50px;background:#fff;border-radius:8px;}
+.logo-xl{width:230px;height:175px;margin:0 auto;}
+
+/* ================= شريط الوزارة ================= */
+.moj-strip{
+  background:#fff;color:var(--green-800);padding:10px 22px;
+  border-bottom:3px solid var(--gold-500);
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+}
+.moj-strip .moj-txt{display:flex;flex-direction:column;line-height:1.35;}
+.moj-strip .moj-txt b{font-size:1rem;letter-spacing:.2px;color:#fff;}
+.moj-strip .moj-txt span{font-size:.68rem;letter-spacing:1.6px;color:var(--gold-400);text-transform:uppercase;}
+.moj-strip .moj-side{margin-inline-start:auto;font-size:.8rem;color:var(--muted);}
+.moj-strip .moj-side b{color:var(--green-800);}
+body.viewfail #cover,body.viewfail #axes,body.viewfail .progress-card,body.viewfail .cover-caption,body.viewfail .fab-wrap{display:none !important;}
+
+/* ================= الترويسة الرئيسية ================= */
+.hero{
+  position:relative;color:#fff;padding:34px 22px 30px;overflow:hidden;
+  background:linear-gradient(115deg,#052a22 0%,#083f34 38%,#0f5d4b 72%,#15705c 100%);
+  border-bottom:4px solid var(--gold-500);
+}
+.hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background:
+    repeating-linear-gradient(45deg, rgba(201,164,76,.16) 0 1px, transparent 1px 14px),
+    repeating-linear-gradient(-45deg, rgba(255,255,255,.05) 0 1px, transparent 1px 14px);
+}
+.hero::after{
+  content:"";position:absolute;inset-inline-end:-70px;top:-90px;width:320px;height:320px;
+  background:radial-gradient(circle,rgba(201,164,76,.28),transparent 62%);pointer-events:none;
+}
+.hero-inner{position:relative;max-width:1140px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:20px;}
+.hero-crest{
+  flex:0 0 auto;border-radius:18px;padding:10px 12px;background:#fff;
+  border:2px solid var(--gold-500);box-shadow:0 10px 28px rgba(0,0,0,.25);
+}
+.hero-title h1{
+  margin:0;font-family:"Amiri","Noto Kufi Arabic",serif;font-size:2.35rem;line-height:1.35;
+  letter-spacing:.5px;text-shadow:0 2px 14px rgba(0,0,0,.35);
+}
+.hero-title h1 em{color:var(--gold-400);font-style:normal;}
+.hero-title .sub{margin:2px 0 0;color:var(--gold-200);font-size:1.02rem;}
+.hero-ornament{margin-top:12px;display:flex;align-items:center;gap:8px;color:var(--gold-400);font-size:.75rem;}
+.hero-ornament i{display:block;height:1px;flex:1;max-width:170px;background:linear-gradient(90deg,transparent,var(--gold-400));}
+.hero-ornament i.l{background:linear-gradient(270deg,transparent,var(--gold-400));}
+.hero-stats{margin-inline-start:auto;display:flex;gap:10px;flex-wrap:wrap;}
+.hstat{
+  background:rgba(255,255,255,.09);border:1px solid rgba(201,164,76,.45);border-radius:12px;
+  padding:7px 16px;text-align:center;min-width:88px;backdrop-filter:blur(2px);
+}
+.hstat b{display:block;font-size:1.35rem;color:var(--gold-400);line-height:1.2;}
+.hstat span{font-size:.68rem;color:rgba(255,255,255,.82);}
+.readonly-pill{
+  display:inline-flex;align-items:center;gap:8px;background:var(--gold-500);color:#2b2208;
+  border-radius:999px;padding:5px 15px;font-size:.78rem;font-weight:700;
+  box-shadow:var(--shadow-sm);
+}
+
+/* ================= التنبيهات ================= */
+.wrap{max-width:1140px;margin:0 auto;padding:24px 18px 70px;}
+#alertBar{
+  display:none;max-width:1140px;margin:-6px auto 20px;padding:13px 16px;border-radius:14px;
+  background:linear-gradient(180deg,#fff,#fdf7f2);border:1px solid #ecc7c4;color:#7a1c19;
+  font-size:.88rem;box-shadow:var(--shadow-sm);
+}
+#alertBar.show{display:flex;gap:10px;align-items:flex-start;}
+#alertBar .close{margin-inline-start:auto;background:none;border:none;color:inherit;cursor:pointer;font-size:1.2rem;line-height:1;}
+
+/* ================= البطاقات ================= */
+.card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  box-shadow:var(--shadow-md);padding:22px 24px;margin-bottom:26px;
+}
+.card-head{display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin-bottom:6px;}
+.card-ico{
+  width:42px;height:42px;flex:0 0 auto;border-radius:12px;display:grid;place-items:center;font-size:1.15rem;
+  background:linear-gradient(140deg,var(--green-800),var(--green-600));color:var(--gold-400);
+  box-shadow:var(--shadow-sm);
+}
+.card-head h2{margin:0;font-size:1.22rem;color:var(--green-800);font-weight:700;}
+.card-head .spacer{margin-inline-start:auto;}
+.hint{margin:0 0 18px;color:var(--muted);font-size:.85rem;}
+.card-rule{height:2px;border-radius:2px;background:linear-gradient(90deg,var(--gold-500),var(--gold-200) 55%,transparent);margin:0 0 18px;}
+
+/* ================= الحقول ================= */
+.grid-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;}
+.field{display:flex;flex-direction:column;gap:7px;}
+.field label{font-size:.84rem;font-weight:700;color:var(--green-800);}
+.field label .req{color:var(--danger);}
+.field input,.field textarea{
+  font-family:inherit;font-size:.95rem;color:var(--text);padding:11px 13px;width:100%;
+  border:1px solid var(--border);border-radius:11px;background:#fcfdfc;
+  transition:border-color .18s, box-shadow .18s;
+}
+.field textarea{resize:vertical;min-height:88px;}
+.field input:focus,.field textarea:focus{
+  outline:none;border-color:var(--gold-500);box-shadow:0 0 0 4px rgba(201,164,76,.20);background:#fff;
+}
+.field input::placeholder,.field textarea::placeholder{color:#a9b6b1;}
+
+/* ================= الأزرار ================= */
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;}
+button,.btn{
+  font-family:inherit;font-size:.88rem;font-weight:600;cursor:pointer;border-radius:11px;
+  padding:11px 18px;border:1px solid transparent;transition:.18s;
+  display:inline-flex;align-items:center;gap:8px;line-height:1.4;
+}
+.btn-primary{background:linear-gradient(160deg,var(--green-800),var(--green-600));color:#fff;box-shadow:var(--shadow-sm);}
+.btn-primary:hover{filter:brightness(1.12);transform:translateY(-1px);}
+.btn-gold{background:linear-gradient(160deg,var(--gold-400),var(--gold-600));color:#2b2208;box-shadow:var(--shadow-sm);}
+.btn-gold:hover{filter:brightness(1.07);transform:translateY(-1px);}
+.btn-ghost{background:#fff;color:var(--green-800);border-color:var(--border);}
+.btn-ghost:hover{border-color:var(--green-600);background:#f7fbf9;}
+.btn-danger{background:#fff;color:var(--danger);border-color:#ecc7c4;padding:6px 12px;font-size:.78rem;}
+.btn-danger:hover{background:#fdf1f0;}
+.btn-sm{padding:8px 14px;font-size:.8rem;}
+button:disabled{opacity:.6;cursor:not-allowed;transform:none;}
+
+/* ================= شريط الحالة ================= */
+.statusbar{
+  display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between;
+  background:linear-gradient(90deg,var(--green-100),#f4faf7);border:1px solid var(--border);
+  border-radius:12px;padding:10px 15px;margin-top:18px;font-size:.84rem;color:var(--green-800);
+}
+#saveState{font-weight:700;transition:.25s;}
+#saveState.ok{color:var(--green-700);}
+#saveState.warn{color:var(--danger);}
+.chips{display:flex;flex-wrap:wrap;gap:8px;}
+.chip{
+  background:#fff;border:1px solid var(--border);border-radius:999px;padding:3px 12px;
+  font-size:.76rem;color:var(--muted);
+}
+.chip strong{color:var(--green-700);}
+
+/* ================= لوحة التقدّم ================= */
+.progress-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;}
+.pv{
+  border:1px solid var(--border);border-radius:12px;padding:11px 13px;background:#fcfdfc;
+  transition:.18s;
+}
+.pv:hover{border-color:var(--gold-400);transform:translateY(-2px);box-shadow:var(--shadow-sm);}
+.pv .pv-top{display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--green-800);font-weight:700;}
+.pv .pv-n{
+  width:22px;height:22px;flex:0 0 auto;border-radius:7px;display:grid;place-items:center;
+  background:var(--green-800);color:var(--gold-400);font-size:.7rem;
+}
+.pv .pv-count{margin-inline-start:auto;font-size:.72rem;color:var(--muted);font-weight:700;}
+.pv .bar{height:7px;border-radius:6px;background:#e7eeea;margin-top:9px;overflow:hidden;}
+.pv .bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--gold-600),var(--gold-400));width:0;transition:width .6s;}
+.pv.zero{opacity:.72;}
+.pv.zero .bar i{background:repeating-linear-gradient(45deg,#dfe7e3 0 6px,#cfdbd5 6px 12px);}
+
+/* ================= المحاور ================= */
+.axes-head{display:flex;flex-wrap:wrap;align-items:end;gap:12px;justify-content:space-between;margin:4px 0 18px;}
+.axes-head h2{margin:0;color:var(--green-800);font-size:1.3rem;}
+details.axis{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  margin-bottom:16px;box-shadow:var(--shadow-sm);overflow:hidden;transition:box-shadow .2s;
+}
+details.axis[open]{box-shadow:var(--shadow-md);}
+details.axis > summary{
+  list-style:none;cursor:pointer;padding:16px 18px;display:flex;align-items:center;gap:13px;
+  background:linear-gradient(180deg,#ffffff,#f6faf8);
+  font-weight:700;color:var(--green-800);font-size:1.02rem;user-select:none;
+}
+details.axis > summary::-webkit-details-marker{display:none;}
+details.axis > summary:hover{background:linear-gradient(180deg,#ffffff,#eef6f1);}
+details.axis > summary::after{
+  content:"▾";margin-inline-start:auto;color:var(--gold-600);font-size:.95rem;transition:transform .22s;
+}
+details.axis[open] > summary::after{transform:rotate(180deg);}
+.axis-num{
+  width:34px;height:34px;flex:0 0 auto;border-radius:11px;display:grid;place-items:center;
+  font-size:.88rem;font-weight:700;color:#3a2f0c;
+  background:linear-gradient(150deg,var(--gold-400),var(--gold-600));
+  box-shadow:0 2px 6px rgba(184,147,61,.35);
+}
+.axis-title{flex:1 1 240px;min-width:0;}
+.count-badge{
+  background:var(--gold-100);color:#6b5314;border:1px solid var(--gold-200);border-radius:999px;
+  padding:2px 12px;font-size:.75rem;font-weight:700;white-space:nowrap;
+}
+.count-badge.full{background:var(--green-100);color:var(--green-800);border-color:var(--green-100);}
+.axis-body{padding:18px 20px 22px;border-top:1px solid var(--border);background:linear-gradient(180deg,#ffffff,#fbfdfb);}
+
+/* ================= نموذج الشاهد ================= */
+.ev-form{
+  background:linear-gradient(180deg,#f7fbf8,#f2f8f4);border:1px dashed var(--gold-400);
+  border-radius:14px;padding:18px;margin-bottom:20px;
+}
+.ev-form h3{margin:0 0 4px;font-size:.98rem;color:var(--green-800);display:flex;align-items:center;gap:9px;}
+.ev-form h3::before{content:"＋";width:24px;height:24px;border-radius:8px;background:var(--green-800);color:var(--gold-400);display:grid;place-items:center;font-size:.85rem;}
+.ev-form .fh{margin:0 0 14px;font-size:.8rem;color:var(--muted);}
+.row-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;}
+.form-msg{min-height:22px;font-size:.82rem;margin:12px 0 0;font-weight:600;}
+.form-msg.err{color:var(--danger);}
+.form-msg.ok{color:var(--green-700);}
+input[type=file]{font-family:inherit;font-size:.84rem;padding:8px;}
+.file-note{font-size:.73rem;color:var(--muted);margin:5px 0 0;}
+
+/* ================= بطاقات الشواهد ================= */
+.empty{
+  border:1px dashed var(--border);border-radius:14px;padding:22px;text-align:center;
+  color:var(--muted);font-size:.88rem;background:#fbfdfb;
+}
+.ev-list{display:grid;gap:15px;}
+.ev-card{
+  position:relative;border:1px solid var(--border);border-radius:14px;background:#fff;
+  padding:15px 17px;display:flex;flex-direction:column;gap:9px;
+  break-inside:avoid;page-break-inside:avoid;
+  border-inline-start:4px solid var(--gold-500);
+  box-shadow:var(--shadow-sm);transition:.18s;
+}
+.ev-card:hover{border-color:var(--gold-400);box-shadow:var(--shadow-md);}
+.ev-head{display:flex;flex-wrap:wrap;align-items:center;gap:9px;}
+.ev-title{margin:0;font-size:1.02rem;color:var(--green-800);font-weight:700;display:flex;align-items:center;gap:8px;}
+.ev-title::before{content:"";width:8px;height:8px;flex:0 0 auto;border-radius:50%;background:var(--gold-500);}
+.ev-meta{margin-inline-start:auto;font-size:.72rem;color:var(--muted);display:flex;gap:7px;flex-wrap:wrap;align-items:center;}
+.ev-desc{margin:0;font-size:.92rem;white-space:pre-wrap;color:#33403b;line-height:1.9;}
+.ev-links{display:flex;flex-wrap:wrap;gap:9px;align-items:center;font-size:.83rem;}
+.link-chip{
+  text-decoration:none;border:1px solid var(--border);border-radius:999px;padding:4px 13px;
+  color:var(--green-700);background:#fff;font-weight:600;transition:.18s;
+}
+.link-chip:hover{border-color:var(--gold-500);background:var(--gold-100);}
+.thumb{
+  margin-top:4px;border:1px solid var(--border);border-radius:12px;overflow:hidden;
+  background:#f4f7f5;max-width:440px;
+}
+.thumb img{display:block;width:100%;height:auto;max-height:340px;object-fit:contain;background:#fff;transition:.25s;}
+.thumb img:hover{transform:scale(1.02);}
+.pdf-box{
+  display:flex;flex-wrap:wrap;align-items:center;gap:11px;border:1px solid var(--border);
+  border-radius:12px;background:linear-gradient(90deg,#f6faf8,#eef5f1);padding:10px 13px;font-size:.85rem;
+}
+.pdf-ico{
+  width:36px;height:36px;flex:0 0 auto;border-radius:9px;display:grid;place-items:center;
+  background:linear-gradient(150deg,var(--green-800),var(--green-600));color:var(--gold-400);
+  font-size:.62rem;font-weight:700;letter-spacing:.5px;
+}
+.ev-card .row-del{display:flex;justify-content:flex-start;margin-top:3px;}
+
+/* ================= صفحة الغلاف ================= */
+.cover-caption{
+  max-width:900px;margin:0 auto 12px;text-align:center;color:var(--muted);font-size:.78rem;letter-spacing:.2px;
+}
+#cover{
+  max-width:900px;margin:0 auto 26px;background:#fff;border:1px solid var(--border);
+  border-radius:var(--radius);padding:22px;box-shadow:var(--shadow-md);
+  background-image:radial-gradient(120% 80% at 50% -10%, #fdfaf1, #ffffff 60%);
+}
+.cover-frame{border:3px solid var(--gold-500);border-radius:8px;padding:9px;position:relative;}
+.cover-frame::before{
+  content:"";position:absolute;inset:5px;border:1px solid var(--gold-400);border-radius:5px;pointer-events:none;
+}
+.cover-inner{padding:30px 24px 26px;text-align:center;}
+.cover-moj{margin-bottom:10px;}
+.cover-inner h1{
+  margin:8px 0 0;font-family:"Amiri",serif;font-size:2.35rem;color:var(--green-800);letter-spacing:.5px;line-height:1.4;
+}
+.cover-sub{margin:2px 0 0;font-family:"Amiri",serif;color:var(--gold-700);font-size:1.3rem;font-weight:700;}
+.cover-sub-en{margin:2px 0 0;font-size:.7rem;letter-spacing:3px;color:var(--muted);text-transform:uppercase;}
+.gold-divider{height:1px;background:linear-gradient(90deg,transparent,var(--gold-500),transparent);margin:20px 0 22px;position:relative;}
+.gold-divider::before{
+  content:"✦";position:absolute;inset-inline-start:50%;top:-9px;transform:translateX(50%);
+  color:var(--gold-600);font-size:.8rem;background:#fff;padding:0 8px;
+}
+.cover-table{width:100%;border-collapse:collapse;font-size:.95rem;}
+.cover-table tr{border-bottom:1px dotted var(--border);}
+.cover-table tr:last-child{border-bottom:none;}
+.cover-table td{padding:10px 8px;vertical-align:top;}
+.cover-table td.k{color:var(--muted);width:40%;font-weight:700;background:#fafcfb;}
+.cover-table td.v{color:var(--green-800);font-weight:700;}
+.cover-foot{margin-top:18px;font-size:.8rem;color:var(--muted);}
+.sig-row{display:flex;gap:18px;justify-content:space-between;margin-top:26px;font-size:.82rem;color:var(--muted);}
+.sig-row div{flex:1;text-align:center;}
+.sig-row .sig-line{border-top:1px solid var(--border);padding-top:7px;margin-top:26px;height:0;}
+.sig-row .sig-label{border-top:1px solid var(--gold-400);padding-top:7px;margin-top:30px;}
+
+/* ================= نافذة المشاركة ================= */
+.modal{
+  position:fixed;inset:0;background:rgba(5,42,34,.62);backdrop-filter:blur(3px);
+  display:none;align-items:center;justify-content:center;padding:18px;z-index:200;
+}
+.modal.show{display:flex;}
+.modal-box{
+  background:#fff;border-radius:18px;max-width:620px;width:100%;box-shadow:0 30px 70px rgba(0,0,0,.35);
+  border-top:5px solid var(--gold-500);overflow:hidden;max-height:92vh;overflow-y:auto;
+}
+.modal-head{padding:16px 20px;background:linear-gradient(90deg,var(--green-800),var(--green-600));color:#fff;}
+.modal-head h3{margin:0;font-size:1.05rem;}
+.modal-head p{margin:3px 0 0;font-size:.78rem;color:var(--gold-200);}
+.modal-body{padding:18px 20px;}
+.modal-foot{padding:14px 20px;background:#f8fbf9;border-top:1px solid var(--border);display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;}
+.share-link{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;}
+.share-link input{flex:1 1 240px;font-family:ui-monospace,Consolas,monospace;font-size:.78rem;direction:ltr;text-align:left;}
+.opt{display:flex;align-items:flex-start;gap:9px;font-size:.85rem;padding:10px;border:1px solid var(--border);border-radius:11px;background:#fcfdfc;}
+.opt input{margin-top:4px;width:17px;height:17px;accent-color:var(--green-700);}
+.note{font-size:.78rem;color:var(--muted);background:var(--gold-100);border:1px solid var(--gold-200);
+  border-radius:11px;padding:10px 12px;margin-top:12px;line-height:1.8;}
+
+/* ================= أزرار عائمة ================= */
+.fab-wrap{position:fixed;inset-block-end:20px;inset-inline-start:20px;display:flex;flex-direction:column;gap:10px;z-index:150;}
+.fab{
+  width:52px;height:52px;border-radius:50%;border:none;display:grid;place-items:center;cursor:pointer;
+  font-size:1.2rem;color:#fff;box-shadow:0 10px 24px rgba(8,63,52,.32);transition:.2s;
+  background:linear-gradient(150deg,var(--green-700),var(--green-800));
+}
+.fab:hover{transform:translateY(-3px) scale(1.04);}
+.fab.gold{background:linear-gradient(150deg,var(--gold-400),var(--gold-600));color:#2b2208;}
+
+/* ================= وضع القراءة فقط ================= */
+body.readonly .editor-only{display:none !important;}
+body.readonly .hero{padding:26px 22px 24px;}
+.ro-banner{
+  max-width:1140px;margin:0 auto 22px;display:flex;flex-wrap:wrap;align-items:center;gap:12px;
+  background:linear-gradient(90deg,var(--green-800),var(--green-600));color:#fff;border-radius:14px;
+  padding:12px 16px;box-shadow:var(--shadow-sm);border:1px solid var(--gold-500);
+}
+.ro-banner .t{font-size:.9rem;font-weight:700;}
+.ro-banner .d{font-size:.76rem;color:var(--gold-200);}
+.ro-actions{margin-inline-start:auto;display:flex;gap:9px;flex-wrap:wrap;}
+
+/* ================= التذييل ================= */
+footer.site-foot{text-align:center;color:var(--muted);font-size:.79rem;padding:18px 12px 34px;}
+footer.site-foot b{color:var(--green-800);}
+
+/* ================= الاستجابة ================= */
+@media (max-width:720px){
+  body{font-size:15px;}
+  .hero{padding:24px 16px 22px;}
+  .hero-title h1{font-size:1.62rem;}
+  .hero-stats{margin-inline-start:0;width:100%;}
+  .hstat{flex:1;min-width:0;padding:6px 10px;}
+  .card{padding:16px;}
+  .moj-strip{justify-content:center;text-align:center;}
+  .moj-strip .moj-side{display:none;}
+  .cover-inner{padding:18px 12px;}
+  .cover-inner h1{font-size:1.6rem;}
+  .cover-sub{font-size:1.05rem;}
+  .fab-wrap{inset-block-end:14px;inset-inline-start:14px;}
+}
+
+/* =========================================================
+   وضع الطباعة / PDF
+   ========================================================= */
+.print-doc-head{display:none;}
+#printFooter{display:none;}
+@media print{
+  @page{size:A4;margin:15mm 13mm 17mm;
+    @bottom-center{content:"ملف الإنجاز المهني — وزارة التعليم · " counter(page);font-size:9px;color:#4a5a54;}
+  }
+  html,body{
+    background:#fff !important;color:#000;font-size:11.6px;line-height:1.75;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  }
+  .noprint,.editor-only,.moj-strip,.hero,footer.site-foot,#alertBar,.statusbar,.actions,.ev-form,
+  .btn-danger,.row-del,.fab-wrap,.modal,.cover-caption,.axes-head,.progress-card,#roBanner{display:none !important;}
+  body.readonly .editor-only{display:none !important;}
+  .wrap{max-width:none;padding:0;margin:0;}
+
+  /* غلاف مستقل */
+  #cover{
+    display:block !important;page-break-after:always;break-after:page;
+    box-shadow:none;border:none;padding:0;margin:0 auto;max-width:none;
+    background-image:none;border-radius:0;
+  }
+  .cover-frame{border-width:3px;padding:8px;}
+  .cover-inner{padding:26px 18px 22px;}
+  .cover-inner h1{font-size:30px;}
+  .cover-sub{font-size:20px;}
+  .cover-table{font-size:12px;}
+  .cover-table td{padding:7px 6px;}
+  .cover-table td.k{background:#f4f7f5 !important;}
+  .sig-row .sig-label{margin-top:26px;}
+
+  /* ترويسة مستند الطباعة */
+  .print-doc-head{
+    display:flex;align-items:center;gap:10px;border-bottom:2px solid var(--gold-500);
+    padding-bottom:6px;margin-bottom:12px;
+  }
+  .print-doc-head .pd-t{flex:1;font-size:11px;color:#333;}
+  .print-doc-head .pd-t b{color:var(--green-800);font-size:11.5px;}
+  .print-doc-head .pd-m{font-size:9px;color:#666;text-align:left;direction:ltr;}
+
+  /* البطاقات والمحاور */
+  .card{box-shadow:none;border-color:#cfdbd5;padding:0;margin:0 0 14px;border:none;}
+  .card-head{border-bottom:1px solid #cfdbd5;padding-bottom:5px;margin-bottom:10px;}
+  .card-ico{display:none;}
+  .card-rule,.hint{display:none;}
+  details.axis{box-shadow:none;border:1px solid #cfdbd5;border-radius:8px;margin-bottom:12px;}
+  details.axis > summary{
+    background:#eef5f1 !important;padding:8px 11px;font-size:12.5px;color:#083f34;
+    border-bottom:1px solid #cfdbd5;
+  }
+  details.axis > summary::after{content:"";}
+  .axis-num{width:26px;height:26px;font-size:11px;border-radius:7px;}
+  .count-badge{font-size:10px;padding:1px 9px;}
+  .axis-body{padding:10px 12px 12px;}
+  .ev-card{box-shadow:none;border:1px solid #cfdbd5;border-inline-start:4px solid var(--gold-500);
+    border-radius:8px;padding:10px 12px;margin-bottom:10px;break-inside:avoid;page-break-inside:avoid;}
+  .ev-title{font-size:12.5px;}
+  .ev-desc{font-size:11.4px;}
+  .thumb{max-width:330px;border-color:#cfdbd5;}
+  .thumb img{max-height:250px;}
+  .pdf-box{background:#fff;border-color:#cfdbd5;}
+  .link-chip{border-color:#cfdbd5;color:#083f34;background:#fff;}
+  .empty{display:none;}
+
+
+  .ev-card,.axis-body,.cover-inner,.print-doc-head{page-break-inside:auto;}
+  h2,h3,h4,summary{break-after:avoid;page-break-after:avoid;}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ تعريف شعار وزارة التعليم (SVG symbol) ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e8cf8d"/>
+      <stop offset="55%" stop-color="#c9a44c"/>
+      <stop offset="100%" stop-color="#a5822f"/>
+    </linearGradient>
+  </defs>
+  <!-- شعار وزارة التعليم (مطابق للصورة المرفقة) -->
+  <linearGradient id="mojGrad" gradientUnits="userSpaceOnUse" x1="108" y1="0" x2="915" y2="0">
+    <stop offset="0" stop-color="#2a8aa0"/>
+    <stop offset="1" stop-color="#3eae72"/>
+  </linearGradient>
+  <symbol id="moj" viewBox="105 80 815 618">
+    <g fill="url(#mojGrad)">
+      <circle cx="143" cy="110" r="26.7"/><circle cx="209.6" cy="120" r="24.4"/><circle cx="275.8" cy="131" r="24.5"/><circle cx="340.3" cy="148" r="21"/><circle cx="402.3" cy="172.5" r="16"/><circle cx="461" cy="206.7" r="13.7"/><circle cx="515.2" cy="246" r="12.6"/>
+      <circle cx="139.7" cy="190.7" r="23.6"/><circle cx="209.8" cy="192.8" r="21.3"/><circle cx="279.3" cy="204.3" r="19.6"/><circle cx="344.7" cy="224.7" r="16.5"/><circle cx="406.7" cy="254" r="15"/><circle cx="463.7" cy="291.6" r="12.5"/><circle cx="515.4" cy="337.7" r="11.5"/>
+      <circle cx="137.5" cy="264.6" r="21.4"/><circle cx="214" cy="264.6" r="20.2"/><circle cx="288.8" cy="279.8" r="16.5"/><circle cx="357.3" cy="307" r="11.4"/>
+      <circle cx="888" cy="109.6" r="26.8"/><circle cx="821.5" cy="117.3" r="24.5"/><circle cx="755.5" cy="129.2" r="24.4"/><circle cx="691" cy="146.2" r="20.8"/><circle cx="629.2" cy="170.7" r="16.1"/><circle cx="570.5" cy="205" r="13.6"/>
+      <circle cx="891.3" cy="189" r="23.5"/><circle cx="819.8" cy="191" r="21.4"/><circle cx="752.3" cy="202.7" r="19.8"/><circle cx="687" cy="223" r="16.4"/><circle cx="625" cy="252.3" r="15.1"/><circle cx="567.6" cy="289.8" r="12.5"/>
+      <circle cx="893.7" cy="262.8" r="21.3"/><circle cx="820" cy="262.8" r="20.2"/><circle cx="742.7" cy="278" r="16.5"/><circle cx="674.2" cy="305.2" r="11.3"/>
+      <!-- وزارة -->
+      <path fill-rule="evenodd" d="M908 485.5H866C848 485.5 836.5 497 836.5 515V537H895V543C895 553 891 557 884.5 558V565C899 564 908 554 908 538ZM849 526V515C849 504 855 497.5 866 497.5H895V526Z"/>
+      <path d="M808 485.5H820.5V538C820.5 555 810 564 794 565V558C804 557 808 551 808 540Z"/>
+      <circle cx="814" cy="464" r="7"/>
+      <path d="M774 457H786.5V537H774Z"/>
+      <path d="M742 485.5H754.5V538C754.5 555 744 564 728 565V558C738 557 742 551 742 540Z"/>
+      <path fill-rule="evenodd" d="M718.5 485.5H676C658 485.5 647 497 647 515V537H718.5ZM660 526V515C660 504 666 497.5 677 497.5H706V526Z"/>
+      <circle cx="675.5" cy="464" r="7"/><circle cx="695.5" cy="464" r="7"/>
+      <!-- التعليم -->
+      <path d="M590 457H603V536H590Z"/>
+      <path d="M560 457H572.5V537H190V526H266V457H279V526H379.5V515C379.5 497 390 485.5 408 485.5H461V497.5H409C398 497.5 392 504 392 515V526H516V485.5H529V526H560Z"/>
+      <circle cx="507" cy="464" r="7"/><circle cx="527" cy="464" r="7"/>
+      <path d="M219 485.5H232V527H219Z"/>
+      <circle cx="200" cy="558" r="7"/><circle cx="220" cy="558" r="7"/>
+      <path fill-rule="evenodd" d="M117.5 485.5H166C184 485.5 195 497 195 515V537H130.5C130.5 553 122 561 109 563V556C115 554 117.5 549 117.5 540ZM130.5 526V497.5H166C177 497.5 183 504 183 515V526Z"/>
+      <circle cx="188.5" cy="622" r="4.5"/><circle cx="264.5" cy="622" r="4.5"/><circle cx="804.5" cy="622" r="4.5"/>
+    </g>
+    <!-- Ministry of Education -->
+    <g fill="none" stroke="url(#mojGrad)" stroke-width="7.5">
+      <path d="M112.5 671.5V621H115L138.5 667L162 621H165V671.5"/>
+      <path d="M188.5 631V671.5M210.5 671.5V634.5H232C239 634.5 242.5 640 242.5 649V671.5M264.5 631V671.5"/>
+      <path d="M307 634.5H292C281 634.5 281 651 292 651H297C309 651 309 668 297 668H282"/>
+      <path d="M322 619V656C322 665 327 668 338 668M322 634.5H338"/>
+      <path d="M352.5 671.5V647C352.5 637 359 634.5 371 634.5"/>
+      <path d="M383.5 631V656C383.5 665 389 668 397 668H409.5M409.5 631V678C409.5 688 405 692 396 692"/>
+      <rect x="443.5" y="634.5" width="31" height="33.5" rx="12"/>
+      <path d="M490 671.5V632C490 623 496 621 508 621M490 643H506"/>
+      <path d="M570 621H537V668H570M537 643.5H566"/>
+      <path d="M612 618V668H598C588 668 583 661 583 651C583 640 588 634.5 598 634.5H612"/>
+      <path d="M631 631V655C631 664 636 668 645 668H661.5V631"/>
+      <path d="M711 634.5H696C685 634.5 680 641 680 651C680 662 685 668 696 668H711"/>
+      <path d="M722 634.5H742C751 634.5 754.5 640 754.5 649V668H735C716 668 716 650 735 650H754.5"/>
+      <path d="M775 619V656C775 665 780 668 791 668M775 634.5H791M804.5 631V671.5"/>
+      <rect x="822.5" y="634.5" width="33" height="33.5" rx="12"/>
+      <path d="M872 671.5V634.5H892C900 634.5 904 640 904 649V671.5"/>
+    </g>
+  </symbol>
+</svg>
+
+<!-- ============ شريط الوزارة ============ -->
+<div class="moj-strip noprint">
+  <svg class="logo logo-md" aria-hidden="true"><use href="#moj"/></svg>
+
+  <div class="moj-side">المملكة العربية السعودية · <b>ملف الإنجاز المهني</b></div>
+</div>
+
+<!-- ============ الترويسة ============ -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-crest">
+      <svg class="logo logo-lg" aria-hidden="true"><use href="#moj"/></svg>
+    </div>
+    <div class="hero-title">
+      <h1>ملف <em>الإنجاز المهني</em></h1>
+      <p class="sub">للمعلم — توثيق الشواهد وفق المحاور المهنية الأحد عشر</p>
+      <div class="hero-ornament"><i class="l"></i><span>✦</span><i></i></div>
+      <div style="margin-top:12px" id="heroPills"></div>
+    </div>
+    <div class="hero-stats" id="heroStats"></div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div id="alertBar" role="alert" class="noprint">
+    <span id="alertText"></span>
+    <button class="close" id="alertClose" aria-label="إغلاق التنبيه" type="button">×</button>
+  </div>
+
+  <!-- شريط وضع القراءة فقط -->
+  <div class="ro-banner noprint" id="roBanner" style="display:none">
+    <svg class="logo logo-sm" aria-hidden="true"><use href="#moj"/></svg>
+    <div>
+      <div class="t">🔒 نسخة للقراءة فقط — للإطلاع</div>
+      <div class="d" id="roDesc">هذه نسخة عرض للملف لا تحتوي على أدوات التعديل.</div>
+    </div>
+    <div class="ro-actions">
+      <button class="btn btn-gold btn-sm" id="roPrint" type="button">🖨️ طباعة / PDF</button>
+    </div>
+  </div>
+
+  <!-- ============ بيانات المعلم (محرر) ============ -->
+  <section class="card editor-only" id="teacherCard">
+    <div class="card-head">
+      <div class="card-ico">👤</div>
+      <h2>بيانات المعلم</h2>
+      <div class="spacer"></div>
+      <span class="chip">تُحدَّث تلقائياً وتُحفظ في متصفحك</span>
+    </div>
+    <div class="card-rule"></div>
+    <p class="hint">املأ البيانات الأساسية — تظهر في صفحة الغلاف وفي ترويسة الملف المطبوع.</p>
+    <div class="grid-fields" id="teacherFields"></div>
+
+    <div class="actions">
+      <button class="btn btn-primary" id="btnPrint" type="button">🖨️ طباعة / حفظ PDF</button>
+      <button class="btn btn-gold" id="btnPublish" type="button">🌐 تنزيل ملف النشر (portfolio.json)</button>
+      <button class="btn btn-gold" id="btnManager" type="button">👁️ نسخ رابط المدير</button>
+      <button class="btn btn-ghost" id="btnShare" type="button">🔗 رابط سريع (للمرفقات الصغيرة)</button>
+      <button class="btn btn-ghost" id="btnBackup" type="button">⬇️ تنزيل نسخة احتياطية</button>
+      <button class="btn btn-ghost" id="btnRestore" type="button">⬆️ استعادة نسخة</button>
+      <input type="file" id="restoreFile" accept="application/json,.json" hidden>
+    </div>
+
+    <div class="statusbar">
+      <span id="saveState" class="warn">… جاهز</span>
+      <div class="chips" id="statChips"></div>
+    </div>
+  </section>
+
+  <!-- ============ لوحة التقدّم ============ -->
+  <section class="card progress-card" id="progressCard">
+    <div class="card-head">
+      <div class="card-ico">📊</div>
+      <h2>ملخّص التغطية المهنية</h2>
+      <div class="spacer"></div>
+      <span class="chip" id="progressChip">0%</span>
+    </div>
+    <div class="card-rule"></div>
+    <div class="progress-grid" id="progressGrid"></div>
+  </section>
+
+  <!-- ============ صفحة الغلاف ============ -->
+  <p class="cover-caption noprint">✦ معاينة صفحة الغلاف الرسمي — تُطبع كصفحة أولى مستقلة ✦</p>
+  <section id="cover">
+    <div class="cover-frame">
+      <div class="cover-inner">
+        <div class="cover-moj"><svg class="logo logo-xl" aria-hidden="true"><use href="#moj"/></svg></div>
+
+        <h1>ملف الإنجاز المهني</h1>
+        <p class="cover-sub">للمعلم</p>
+        <p class="cover-sub-en">Professional Achievement Portfolio</p>
+        <div class="gold-divider"></div>
+        <table class="cover-table" id="coverTable"></table>
+        <div class="cover-foot" id="coverFoot"></div>
+        <div class="sig-row">
+          <div><div class="sig-label">توقيع المعلم</div></div>
+          <div><div class="sig-label">مدير المدرسة</div></div>
+          <div><div class="sig-label">المشرف التربوي</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ المحاور ============ -->
+  <section id="axes">
+    <div class="print-doc-head" id="printDocHead">
+      <svg class="logo logo-sm" aria-hidden="true"><use href="#moj"/></svg>
+      <div class="pd-t" id="printDocTitle"></div>
+
+    </div>
+    <div class="axes-head noprint">
+      <h2>المحاور المهنية الأحد عشر وشواهدها</h2>
+      <span class="chip">أضف شاهداً واحداً على الأقل لكل محور</span>
+    </div>
+    <div id="axesList"></div>
+  </section>
+
+</div>
+
+<div class="fab-wrap noprint" id="fabWrap" style="display:none">
+  <button class="fab" id="fabPrint" title="طباعة / PDF" type="button">🖨️</button>
+</div>
+
+<footer class="site-foot noprint">
+  <b>ملف الإنجاز المهني للمعلم</b> · أداة توثيق الشواهد المهنية — التخزين محلي في متصفحك (IndexedDB) ولا تُرسل أي بيانات إلى أي خادم.
+</footer>
+
+
+
+<!-- ============ نافذة المشاركة ============ -->
+<div class="modal" id="shareModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>🔗 إنشاء رابط مشاركة للقراءة فقط</h3>
+      <p>رابط يحتوي نسخة من الملف للعرض فقط — لا يمكن للمستلم التعديل عليه</p>
+    </div>
+    <div class="modal-body">
+      <label class="opt">
+        <input type="checkbox" id="shareFiles" checked>
+        <span><b>تضمين المرفقات (الصور وملفات PDF)</b><br>
+          <span style="color:var(--muted);font-size:.76rem">يُضمَّن المرفق إذا كان حجمه ≤ 150 ك.ب وإذا لم يتجاوز إجمال الرابط حدوداً آمنة (≈ 1.5 م.ب). الملفات الكبيرة تُستثنى ويظهر مكانها وصف الشاهد.</span>
+        </span>
+      </label>
+      <div class="share-link">
+        <input type="text" id="shareUrl" readonly placeholder="سيظهر الرابط هنا بعد الإنشاء" dir="ltr">
+        <button class="btn btn-primary btn-sm" id="btnCopy" type="button">📋 نسخ</button>
+        <button class="btn btn-ghost btn-sm" id="btnOpenShare" type="button">↗ فتح</button>
+      </div>
+      <div class="note">
+        <b>ملاحظات مهمة:</b> الرابط يحمل البيانات داخله (مشفّرة ومضغوطة في الجزء # من العنوان) ولا يعتمد على أي خادم، لذا يعمل عند فتحه في أي متصفح حديث. لا تشارك الرابط مع من لا ترغب في اطلاعه على محتوى الملف. تعديلاتك اللاحقة <b>لا تظهر</b> في الرابط — أنشئ رابطاً جديداً بعد التحديث.
+      </div>
+      <div id="shareInfo" style="margin-top:12px;font-size:.8rem;color:var(--muted)"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-gold btn-sm" id="btnBuild" type="button">✨ إنشاء الرابط</button>
+      <button class="btn btn-ghost btn-sm" id="btnCloseShare" type="button">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ===================== الثوابت ===================== */
+const DB_NAME="teacherPortfolio", DB_STORE="s", DB_KEY="main";
+const MAX_FILE = 10*1024*1024;
+const MAX_EMBED = 150*1024;         /* 150 ك.ب للمرفق المضمّن في الرابط */
+const MAX_LINK = 1.5*1024*1024;     /* الحد الآمن لطول الرابط */
+const APP_ID="teacherPortfolio", APP_VER=2;
+
+const TEACHER_FIELDS=[
+  {key:"name",   label:"اسم المعلم",        ph:"مثال: أحمد بن محمد العتيبي"},
+  {key:"school", label:"المدرسة",            ph:"مثال: متوسطة الفارابي"},
+  {key:"subject",label:"التخصص",             ph:"مثال: الرياضيات"},
+  {key:"admin",  label:"إدارة التعليم",      ph:"مثال: إدارة تعليم الرياض"},
+  {key:"classes",label:"الفصول التي تدرّسها",ph:"مثال: أول متوسط (١، ٢) — ثاني متوسط (٣)"},
+  {key:"year",   label:"العام الدراسي",      ph:"مثال: 1447 هـ / 2025 م"}
+];
+
+const AXES=[
+  "أداء الواجبات الوظيفية",
+  "التفاعل مع المجتمع المهني",
+  "التفاعل مع أولياء الأمور",
+  "التنويع في استراتيجيات التدريس",
+  "تحسين نتائج المتعلمين",
+  "إعداد وتنفيذ خطة التعلم",
+  "توظيف تقنيات ووسائل التعلم المناسبة",
+  "تهيئة بيئة تعليمية",
+  "الإدارة الصفية",
+  "تحليل نتائج المتعلمين وتشخيص مستوياتهم",
+  "تنوع أساليب التقويم"
+].map((t,i)=>({id:String(i+1),num:i+1,title:t}));
+
+/* ===================== الحالة ===================== */
+const emptyState=()=>({teacher:{name:"",school:"",subject:"",admin:"",classes:"",year:""},evidence:{}});
+let state=emptyState();
+let READONLY=false;
+
+/* ===================== أدوات ===================== */
+const $=(s,r)=>(r||document).querySelector(s);
+const $$=(s,r)=>Array.from((r||document).querySelectorAll(s));
+function esc(v){
+  return String(v==null?"":v).replace(/&/g,"&amp;").replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+function safeText(v,n){
+  let s=String(v==null?"":v).replace(/[\u0000-\u001f]+/g," ").trim();
+  if(n&&s.length>n)s=s.slice(0,n)+"…";
+  return s;
+}
+const isSafeLink=u=>/^https?:\/\/[^\s]+$/i.test(String(u||"").trim());
+const isAllowedType=t=>/^image\//i.test(String(t||""))||String(t||"").toLowerCase()==="application/pdf";
+function fmtSize(b){
+  if(!b&&b!==0)return"";
+  if(b<1024)return b+" بايت";
+  if(b<1048576)return (b/1024).toFixed(1)+" ك.ب";
+  return (b/1048576).toFixed(2)+" م.ب";
+}
+function fmtDate(ts){
+  try{return new Date(ts).toLocaleDateString("ar-EG-u-nu-latn",{year:"numeric",month:"2-digit",day:"2-digit"});}
+  catch(e){return"";}
+}
+function uid(){
+  try{if(crypto.randomUUID)return crypto.randomUUID();}catch(e){}
+  return "ev-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,9);
+}
+function blobToDataURL(blob){
+  return new Promise((res,rej)=>{
+    const fr=new FileReader();
+    fr.onload=()=>res(String(fr.result));
+    fr.onerror=()=>rej(fr.error||new Error("تعذر قراءة الملف"));
+    fr.readAsDataURL(blob);
+  });
+}
+function dataURLToBlob(dataUrl){
+  const m=/^data:([^;,]*)(;base64)?,(.*)$/s.exec(String(dataUrl||""));
+  if(!m)return null;
+  const mime=m[1]||"application/octet-stream", isB64=!!m[2], payload=m[3];
+  let bytes;
+  if(isB64){
+    const bin=atob(payload); bytes=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  }else{
+    const s=decodeURIComponent(payload); bytes=new Uint8Array(s.length);
+    for(let i=0;i<s.length;i++)bytes[i]=s.charCodeAt(i)&0xff;
+  }
+  return new Blob([bytes],{type:mime});
+}
+function download(blob,name){
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),4000);
+}
+
+/* ===================== ترميز الرابط (deflate + base64url) ===================== */
+async function deflateBytes(bytes){
+  if(!("CompressionStream" in window))return null;
+  try{
+    const cs=new CompressionStream("deflate-raw");
+    const out=new Response(new Blob([bytes]).stream().pipeThrough(cs));
+    return new Uint8Array(await out.arrayBuffer());
+  }catch(e){return null;}
+}
+async function inflateBytes(bytes){
+  const ds=new DecompressionStream("deflate-raw");
+  return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(ds)).arrayBuffer());
+}
+function bytesToB64(bytes){
+  let s="";const CH=0x8000;
+  for(let i=0;i<bytes.length;i+=CH)s+=String.fromCharCode.apply(null,bytes.subarray(i,i+CH));
+  return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+function b64ToBytes(str){
+  let b=String(str).replace(/-/g,"+").replace(/_/g,"/");
+  while(b.length%4)b+="=";
+  const bin=atob(b);const out=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)out[i]=bin.charCodeAt(i);
+  return out;
+}
+function baseURL(){return location.href.split("#")[0];}
+
+/* ===================== حالة الحفظ والتنبيه ===================== */
+const saveStateEl=$("#saveState"), alertBar=$("#alertBar"), alertText=$("#alertText");
+let saveTimer=null, okTimer=null, storageBroken=false;
+function showAlert(m){alertText.textContent=m;alertBar.classList.add("show");}
+function hideAlert(){alertBar.classList.remove("show");}
+$("#alertClose").addEventListener("click",hideAlert);
+function markSaved(){
+  clearTimeout(okTimer);
+  if(storageBroken){saveStateEl.className="warn";saveStateEl.textContent="⚠ لم يُحفظ — التخزين غير متاح";return;}
+  saveStateEl.className="ok";saveStateEl.textContent="✓ تم الحفظ";
+  okTimer=setTimeout(()=>{saveStateEl.className="";saveStateEl.textContent="الحفظ التلقائي مُفعّل";},2800);
+}
+function markError(err){
+  storageBroken=true;saveStateEl.className="warn";saveStateEl.textContent="⚠ تعذر الحفظ التلقائي";
+  showAlert("تعذر الحفظ التلقائي في هذا المتصفح"+
+    (err&&err.message?" ("+safeText(err.message,60)+")":"")+
+    ". قد تكون في وضع التصفح الخفي أو أن التخزين معطّل/ممتلئ — استخدم «تنزيل نسخة احتياطية» أو «إنشاء رابط مشاركة» للحفاظ على بياناتك.");
+}
+
+/* ===================== IndexedDB ===================== */
+let dbPromise=null;
+function openDB(){
+  if(dbPromise)return dbPromise;
+  dbPromise=new Promise((resolve,reject)=>{
+    if(!("indexedDB" in window)||!window.indexedDB){reject(new Error("IndexedDB غير مدعوم"));return;}
+    let req;try{req=indexedDB.open(DB_NAME,1);}catch(e){reject(e);return;}
+    req.onupgradeneeded=function(ev){const db=ev.target.result;if(!db.objectStoreNames.contains(DB_STORE))db.createObjectStore(DB_STORE);};
+    req.onsuccess=function(){resolve(req.result);};
+    req.onerror=function(){reject(req.error||new Error("فشل فتح قاعدة البيانات"));};
+    req.onblocked=function(){reject(new Error("قاعدة البيانات محجوبة"));};
+  }).catch(e=>{dbPromise=null;throw e;});
+  return dbPromise;
+}
+async function persistNow(){
+  try{
+    const db=await openDB();
+    await new Promise((resolve,reject)=>{
+      const tx=db.transaction(DB_STORE,"readwrite");
+      tx.objectStore(DB_STORE).put(state,DB_KEY);
+      tx.oncomplete=resolve;
+      tx.onerror=()=>reject(tx.error||new Error("فشل الحفظ"));
+      tx.onabort=()=>reject(tx.error||new Error("أُلغيت عملية الحفظ"));
+    });
+    storageBroken=false;markSaved();
+  }catch(err){markError(err);}
+}
+function scheduleSave(){
+  if(READONLY)return;
+  clearTimeout(saveTimer);
+  saveStateEl.className="";saveStateEl.textContent="… جارٍ الحفظ";
+  saveTimer=setTimeout(()=>{saveTimer=null;persistNow();},700);
+}
+async function loadState(){
+  try{
+    const db=await openDB();
+    const rec=await new Promise((resolve,reject)=>{
+      const tx=db.transaction(DB_STORE,"readonly");
+      const rq=tx.objectStore(DB_STORE).get(DB_KEY);
+      rq.onsuccess=()=>resolve(rq.result);
+      rq.onerror=()=>reject(rq.error||new Error("فشل القراءة"));
+    });
+    if(rec&&typeof rec==="object")hydrate(rec);
+    markSaved();
+  }catch(err){markError(err);}
+}
+
+/* ===================== تحويل البيانات إلى الحالة ===================== */
+function hydrate(rec){
+  const next=emptyState();
+  if(rec.teacher&&typeof rec.teacher==="object"){
+    TEACHER_FIELDS.forEach(f=>{next.teacher[f.key]=safeText(rec.teacher[f.key],300);});
+  }
+  if(rec.evidence&&typeof rec.evidence==="object"){
+    Object.keys(rec.evidence).forEach(k=>{
+      const list=rec.evidence[k];
+      if(!Array.isArray(list))return;
+      next.evidence[k]=list.map(ev=>{
+        if(!ev||typeof ev!=="object")return null;
+        const item={
+          id:safeText(ev.id,60)||uid(),
+          title:safeText(ev.title,300),
+          desc:safeText(ev.desc,4000),
+          link:isSafeLink(ev.link)?ev.link.trim():"",
+          createdAt:Number(ev.createdAt)||Date.now()
+        };
+        if(ev.file){
+          if(ev.file.blob instanceof Blob){
+            if(isAllowedType(ev.file.blob.type)&&ev.file.blob.size<=MAX_FILE){
+              item.file={name:safeText(ev.file.name,160)||"ملف",type:ev.file.blob.type,size:ev.file.blob.size,blob:ev.file.blob};
+            }
+          }else if(typeof ev.file.dataUrl==="string"&&ev.file.dataUrl.indexOf("data:")===0){
+            const blob=dataURLToBlob(ev.file.dataUrl);
+            if(blob&&isAllowedType(blob.type)&&blob.size<=MAX_FILE){
+              item.file={name:safeText(ev.file.name,160)||"ملف",type:blob.type,size:blob.size,blob:blob};
+            }
+          }
+        }
+        return item;
+      }).filter(Boolean);
+    });
+  }
+  state=next;
+}
+
+/* ===================== روابط معاينة الملفات ===================== */
+const urlCache=new Map();
+function urlFor(ev){
+  if(!ev||!ev.file||!(ev.file.blob instanceof Blob))return null;
+  if(urlCache.has(ev.id))return urlCache.get(ev.id);
+  const u=URL.createObjectURL(ev.file.blob);urlCache.set(ev.id,u);return u;
+}
+function revokeOne(id){
+  if(urlCache.has(id)){try{URL.revokeObjectURL(urlCache.get(id));}catch(e){}urlCache.delete(id);}
+}
+
+/* ===================== بناء واجهة بيانات المعلم ===================== */
+function buildTeacherFields(){
+  const host=$("#teacherFields");
+  host.innerHTML=TEACHER_FIELDS.map(f=>`
+    <div class="field">
+      <label for="tf_${esc(f.key)}">${esc(f.label)}</label>
+      <input type="text" id="tf_${esc(f.key)}" data-key="${esc(f.key)}" placeholder="${esc(f.ph)}" value="${esc(state.teacher[f.key])}" autocomplete="off">
+    </div>`).join("");
+  $$("#teacherFields input").forEach(inp=>{
+    inp.addEventListener("input",()=>{
+      state.teacher[inp.dataset.key]=safeText(inp.value,300);
+      renderAll();scheduleSave();
+    });
+  });
+}
+
+/* ===================== بناء المحاور ===================== */
+function buildAxes(){
+  $("#axesList").innerHTML=AXES.map(ax=>`
+    <details class="axis" id="axis_${esc(ax.id)}">
+      <summary>
+        <span class="axis-num">${ax.num}</span>
+        <span class="axis-title">${esc(ax.title)}</span>
+        <span class="count-badge" data-count="${esc(ax.id)}">0 شواهد</span>
+      </summary>
+      <div class="axis-body">
+        <form class="ev-form editor-only" data-axis="${esc(ax.id)}" novalidate>
+          <h3>إضافة شاهد</h3>
+          <p class="fh">${esc(ax.title)} — عنوان موجز + وصف الأثر + رابط أو مرفق (اختياري).</p>
+          <div class="field">
+            <label>عنوان الشاهد <span class="req">*</span></label>
+            <input type="text" name="title" maxlength="300" placeholder="مثال: خطة علاجية لمهارات الحساب" autocomplete="off">
+          </div>
+          <div class="field" style="margin-top:13px;">
+            <label>الوصف والأثر</label>
+            <textarea name="desc" rows="3" maxlength="4000" placeholder="اذكر وصفاً موجزاً للشاهد وأثره على تعلّم المتعلمين أو على الأداء المهني."></textarea>
+          </div>
+          <div class="row-2" style="margin-top:13px;">
+            <div class="field">
+              <label>رابط خارجي (اختياري)</label>
+              <input type="text" name="link" maxlength="500" placeholder="https://example.com/shahid" autocomplete="off">
+            </div>
+            <div class="field">
+              <label>ملف صورة أو PDF (اختياري)</label>
+              <input type="file" name="file" accept="image/*,application/pdf">
+              <p class="file-note">الحد الأقصى 10 ميجابايت · صور أو PDF فقط · يُحفظ محلياً</p>
+            </div>
+          </div>
+          <p class="form-msg" data-msg></p>
+          <div class="actions" style="margin-top:12px;">
+            <button type="submit" class="btn btn-primary btn-sm">＋ إضافة الشاهد</button>
+            <button type="reset" class="btn btn-ghost btn-sm">تفريغ الحقول</button>
+          </div>
+        </form>
+        <div class="ev-list" data-list="${esc(ax.id)}"></div>
+      </div>
+    </details>`).join("");
+  $$("#axesList form.ev-form").forEach(form=>{
+    form.addEventListener("submit",function(e){e.preventDefault();addEvidence(form);});
+    form.addEventListener("reset",()=>setMsg(form,""));
+  });
+}
+function setMsg(form,text,isErr){
+  const el=form.querySelector("[data-msg]");
+  el.textContent=text||"";
+  el.className="form-msg"+(isErr?" err":text?" ok":"");
+}
+
+/* ===================== إضافة شاهد ===================== */
+function addEvidence(form){
+  const axisId=form.dataset.axis;
+  const titleIn=form.querySelector('[name="title"]'),
+        descIn=form.querySelector('[name="desc"]'),
+        linkIn=form.querySelector('[name="link"]'),
+        fileIn=form.querySelector('[name="file"]');
+  const title=safeText(titleIn.value,300);
+  const desc=safeText(descIn.value,4000);
+  const link=String(linkIn.value||"").trim();
+  const file=fileIn&&fileIn.files&&fileIn.files[0]?fileIn.files[0]:null;
+
+  if(!title){setMsg(form,"العنوان مطلوب — اكتب عنواناً موجزاً للشاهد.",true);titleIn.focus();return;}
+  if(link&&!isSafeLink(link)){
+    setMsg(form,"الرابط غير صحيح: يجب أن يبدأ بـ http:// أو https:// دون مسافات.",true);linkIn.focus();return;
+  }
+  let att=null;
+  if(file){
+    if(!isAllowedType(file.type)){setMsg(form,"نوع الملف غير مدعوم — يُسمح بالصور أو ملفات PDF فقط.",true);return;}
+    if(file.size>MAX_FILE){setMsg(form,"حجم الملف "+fmtSize(file.size)+" يتجاوز الحد المسموح (10 ميجابايت).",true);return;}
+    if(file.size===0){setMsg(form,"الملف المحدد فارغ أو تالف.",true);return;}
+    att={name:safeText(file.name,160)||"ملف",type:file.type,size:file.size,blob:file};
+  }
+  if(!state.evidence[axisId])state.evidence[axisId]=[];
+  state.evidence[axisId].push({id:uid(),title,desc,link,file:att,createdAt:Date.now()});
+  form.reset();setMsg(form,"✓ تم إضافة الشاهد بنجاح.","");
+  renderAll();scheduleSave();
+}
+
+/* ===================== عرض الشواهد ===================== */
+function renderAxis(axisId){
+  const list=state.evidence[axisId]||[];
+  const host=$('[data-list="'+axisId+'"]');
+  const badge=$('[data-count="'+axisId+'"]');
+  if(badge){
+    badge.textContent=list.length+" "+(list.length===1?"شاهد":"شواهد");
+    badge.classList.toggle("full",list.length>0);
+  }
+  if(!host)return;
+  if(!list.length){host.innerHTML='<div class="empty">لا توجد شواهد مضافة بعد في هذا المحور.</div>';return;}
+  host.innerHTML=list.map(ev=>{
+    const u=urlFor(ev);
+    let media="";
+    if(ev.file&&u){
+      if(/^image\//i.test(ev.file.type)){
+        media='<div class="thumb"><img src="'+u+'" alt="'+esc(ev.title)+'"></div>';
+      }else if(String(ev.file.type).toLowerCase()==="application/pdf"){
+        media='<div class="pdf-box"><span class="pdf-ico">PDF</span><span>ملف مرفق: '+esc(ev.file.name)+' ('+fmtSize(ev.file.size)+')</span>'+
+              '<a class="link-chip" href="'+u+'" target="_blank" rel="noopener noreferrer">فتح ملف PDF ↗</a></div>';
+      }
+    }
+    const link=ev.link?'<a class="link-chip" href="'+esc(ev.link)+'" target="_blank" rel="noopener noreferrer">🔗 الرابط الخارجي ↗</a>':"";
+    const fileName=ev.file?'<span class="chip">'+esc(ev.file.name)+' · '+fmtSize(ev.file.size)+'</span>':"";
+    return '<article class="ev-card" data-card="'+esc(ev.id)+'">'+
+      '<div class="ev-head"><h4 class="ev-title">'+esc(ev.title)+'</h4>'+
+      '<span class="ev-meta"><span>'+esc(fmtDate(ev.createdAt))+'</span></span></div>'+
+      (ev.desc?'<p class="ev-desc">'+esc(ev.desc)+'</p>':"")+
+      media+
+      '<div class="ev-links">'+link+fileName+'</div>'+
+      '<div class="row-del editor-only"><button type="button" class="btn-danger" data-del="'+esc(axisId)+'|'+esc(ev.id)+'">🗑 حذف الشاهد</button></div>'+
+    '</article>';
+  }).join("");
+}
+
+/* ===================== الغلاف والإحصاءات ===================== */
+function totalEvidence(){
+  return Object.keys(state.evidence).reduce((s,k)=>s+(state.evidence[k]||[]).length,0);
+}
+function renderCover(){
+  $("#coverTable").innerHTML=TEACHER_FIELDS.map(f=>
+    '<tr><td class="k">'+esc(f.label)+'</td><td class="v">'+(state.teacher[f.key]?esc(state.teacher[f.key]):"—")+'</td></tr>').join("");
+  $("#coverFoot").textContent=(state.teacher.year?"العام الدراسي: "+state.teacher.year+" · ":"")+
+    "إجمالي الشواهد الموثّقة: "+totalEvidence()+" شاهداً عبر "+AXES.length+" محوراً مهنياً.";
+}
+function renderPrintHead(){
+  const t=state.teacher, parts=["ملف الإنجاز المهني — للمعلم"];
+  if(t.name)parts.push(esc(t.name));
+  if(t.school)parts.push(esc(t.school));
+  if(t.year)parts.push(esc(t.year));
+  $("#printDocTitle").innerHTML="<b>"+parts.join(" · ")+"</b>";
+
+}
+function renderStats(){
+  const total=totalEvidence();
+  const covered=AXES.filter(ax=>(state.evidence[ax.id]||[]).length>0).length;
+  const pct=Math.round(covered/AXES.length*100);
+  $("#heroStats").innerHTML=
+    '<div class="hstat"><b>'+total+'</b><span>شاهد</span></div>'+
+    '<div class="hstat"><b>'+covered+'/'+AXES.length+'</b><span>محور مُغطّى</span></div>'+
+    '<div class="hstat"><b>'+pct+'%</b><span>نسبة التغطية</span></div>';
+  $("#heroPills").innerHTML=READONLY
+    ?'<span class="readonly-pill">🔒 وضع القراءة فقط — نسخة عرض للإطلاع</span>'
+    :(state.teacher.school?'<span class="readonly-pill" style="background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(201,164,76,.5)">'+esc(state.teacher.school)+'</span>':"");
+  $("#statChips").innerHTML=
+    '<span class="chip">إجمالي الشواهد: <strong>'+total+'</strong></span>'+
+    '<span class="chip">محاور مُغطّاة: <strong>'+covered+'/'+AXES.length+'</strong></span>'+
+    '<span class="chip">التخزين: <strong>IndexedDB محلي</strong></span>';
+  /* لوحة التقدّم */
+  $("#progressGrid").innerHTML=AXES.map(ax=>{
+    const c=(state.evidence[ax.id]||[]).length;
+    const w=Math.min(100,Math.round(c/3*100));
+    return '<div class="pv'+(c?"":" zero")+'">'+
+      '<div class="pv-top"><span class="pv-n">'+ax.num+'</span><span style="flex:1;min-width:0">'+esc(ax.title)+'</span>'+
+      '<span class="pv-count">'+c+'</span></div>'+
+      '<div class="bar"><i style="width:'+w+'%"></i></div></div>';
+  }).join("");
+  $("#progressChip").innerHTML="نسبة المحاور المُوثّقة: <strong>"+pct+"%</strong>";
+}
+function renderAll(){
+  renderCover();renderPrintHead();renderStats();
+  AXES.forEach(ax=>renderAxis(ax.id));
+}
+
+/* ===================== حذف شاهد ===================== */
+$("#axesList").addEventListener("click",e=>{
+  const btn=e.target.closest("[data-del]");
+  if(!btn||READONLY)return;
+  const parts=String(btn.dataset.del).split("|");
+  const axisId=parts[0], evId=parts.slice(1).join("|");
+  const ev=(state.evidence[axisId]||[]).find(x=>x.id===evId);
+  if(!ev)return;
+  if(!confirm('هل تريد حذف الشاهد "'+(ev.title||"بدون عنوان")+'"؟ لا يمكن التراجع.'))return;
+  state.evidence[axisId]=state.evidence[axisId].filter(x=>x.id!==evId);
+  if(!state.evidence[axisId].length)delete state.evidence[axisId];
+  revokeOne(evId);
+  renderAll();scheduleSave();
+});
+
+/* ===================== رابط المشاركة للقراءة فقط ===================== */
+async function buildShareLink(includeFiles){
+  const payload={app:APP_ID,v:APP_VER,teacher:{},evidence:{}};
+  TEACHER_FIELDS.forEach(f=>payload.teacher[f.key]=state.teacher[f.key]||"");
+  let embedded=0, skipped=0, bytesData=0;
+  for(const ax of AXES){
+    const list=state.evidence[ax.id]||[];
+    payload.evidence[ax.id]=await Promise.all(list.map(async ev=>{
+      const out={id:ev.id,title:ev.title,desc:ev.desc,link:ev.link,createdAt:ev.createdAt,axisTitle:ax.title,file:null};
+      if(ev.file&&ev.file.blob instanceof Blob&&includeFiles){
+        if(ev.file.blob.size<=MAX_EMBED){
+          out.file={name:ev.file.name,type:ev.file.type,size:ev.file.size,dataUrl:await blobToDataURL(ev.file.blob)};
+          embedded++;bytesData+=out.file.dataUrl.length;
+        }else skipped++;
+      }
+      return out;
+    }));
+  }
+  let bytes=new TextEncoder().encode(JSON.stringify(payload));
+  let enc="p", data=bytes;
+  const z=await deflateBytes(bytes);
+  if(z&&z.length<bytes.length){enc="z";data=z;}
+  const url=baseURL()+"#v="+enc+bytesToB64(data);
+  return {url,embedded,skipped,bytes:bytes.length,size:url.length};
+}
+async function decodeShare(str){
+  const enc=String(str).charAt(0);
+  let bytes=b64ToBytes(String(str).slice(1));
+  if(enc==="z"){
+    if(!("DecompressionStream" in window))
+      throw new Error("يحتاج فكّ ضغط الرابط إلى متصفح حديث (Chrome / Edge / Safari 16.4+)");
+    bytes=await inflateBytes(bytes);
+  }
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+function readHashPayload(){
+  const h=location.hash||"";
+  const m=/^#v=([a-zA-Z0-9\-_]+)/.exec(h);
+  return m?m[1]:null;
+}
+async function applySharedView(){
+  const raw=readHashPayload();
+  if(!raw)return false;
+  try{
+    const data=await decodeShare(raw);
+    if(!data||typeof data!=="object"||(!data.evidence&&!data.teacher))
+      throw new Error("بيانات الرابط غير صالحة");
+    hydrate({teacher:data.teacher||{},evidence:data.evidence||{}});
+    return true;
+  }catch(err){
+    showAlert("تعذر قراءة بيانات الرابط"+(err&&err.message?": "+safeText(err.message,80):"")+". جرّب نسخ الرابط كاملاً أو استخدام متصفح حديث (Chrome / Edge).");
+    return false;
+  }
+}
+
+/* نافذة المشاركة */
+const shareModal=$("#shareModal");
+function openModal(){shareModal.classList.add("show");}
+function closeModal(){shareModal.classList.remove("show");}
+$("#btnShare").addEventListener("click",openModal);
+$("#btnCloseShare").addEventListener("click",closeModal);
+shareModal.addEventListener("click",e=>{if(e.target===shareModal)closeModal();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal();});
+$("#btnBuild").addEventListener("click",async ()=>{
+  const btn=$("#btnBuild"), info=$("#shareInfo");
+  btn.disabled=true;btn.textContent="… جارٍ التجهيز";
+  info.textContent="";
+  try{
+    const res=await buildShareLink($("#shareFiles").checked);
+    $("#shareUrl").value=res.url;
+    let msg="تم إنشاء الرابط ✓ — عدد الشواهد: "+totalEvidence()+", الحجم التقريبي: "+fmtSize(res.size)+".";
+    if(res.embedded)msg+=" المرفقات المضمّنة: "+res.embedded+".";
+    if(res.skipped)msg+=" مرفقات مستثناة (حجم كبير): "+res.skipped+".";
+    if(res.size>MAX_LINK)msg+=" ⚠ الرابط طويل جداً؛ أعد المحاولة بدون تضمين المرفقات.";
+    info.textContent=msg;
+    copyToClipboard(res.url,true);
+  }catch(err){
+    info.textContent="تعذر إنشاء الرابط"+(err&&err.message?": "+safeText(err.message,80):"")+".";
+  }finally{
+    btn.disabled=false;btn.textContent="✨ إنشاء الرابط";
+  }
+});
+$("#btnCopy").addEventListener("click",()=>copyToClipboard($("#shareUrl").value,false));
+$("#btnOpenShare").addEventListener("click",()=>{
+  const u=$("#shareUrl").value;
+  if(u)window.open(u,"_blank","noopener");
+});
+function copyToClipboard(text,quiet){
+  if(!text)return;
+  const done=()=>{
+    if(!quiet)showAlert("تم نسخ الرابط إلى الحافظة ✓");
+    const b=$("#btnCopy");const old=b.textContent;b.textContent="✓ تم النسخ";
+    setTimeout(()=>b.textContent=old,1800);
+  };
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(()=>fallbackCopy(text,done));
+  }else fallbackCopy(text,done);
+}
+function fallbackCopy(text,done){
+  try{
+    const ta=document.createElement("textarea");
+    ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+    document.body.appendChild(ta);ta.select();
+    document.execCommand("copy");ta.remove();done();
+  }catch(e){showAlert("تعذر النسخ تلقائياً — حدّد الرابط يدوياً وانسخه.");}
+}
+
+/* ===================== النشر على Vercel ورابط المدير ===================== */
+$("#btnPublish").addEventListener("click",()=>exportBackup(true));
+$("#btnManager").addEventListener("click",async ()=>{
+  if(!/^https?:$/.test(location.protocol)){
+    showAlert("انشر الموقع على Vercel أولاً، ثم افتحه من رابطه واضغط هذا الزر.");return;
+  }
+  const link=location.origin+location.pathname+"?view";
+  try{
+    const r=await fetch("portfolio.json",{cache:"no-store"});
+    if(!r.ok)throw new Error();
+    const d=await r.json();
+    copyToClipboard(link,true);
+    showAlert("رابط المدير: "+link+" — النسخة المنشورة بتاريخ "+fmtDate(d.exportedAt)+". إذا عدّلت بعد هذا التاريخ فأعد النشر.");
+  }catch(e){
+    showAlert("لم يُعثر على ملف portfolio.json في الموقع. نزّل «ملف النشر» وضعه بجانب index.html ثم أعد الرفع على Vercel.");
+  }
+});
+
+/* ===================== النسخ الاحتياطي ===================== */
+async function exportBackup(forPublish){
+  const publish=forPublish===true;
+  const btn=$(publish?"#btnPublish":"#btnBackup"), label=btn.textContent;
+  btn.disabled=true;btn.textContent="… جارٍ التجهيز";
+  try{
+    const data={app:APP_ID,version:APP_VER,exportedAt:new Date().toISOString(),teacher:{},evidence:{}};
+    TEACHER_FIELDS.forEach(f=>data.teacher[f.key]=state.teacher[f.key]||"");
+    for(const ax of AXES){
+      data.evidence[ax.id]=await Promise.all((state.evidence[ax.id]||[]).map(async ev=>{
+        const out={id:ev.id,title:ev.title,desc:ev.desc,link:ev.link,createdAt:ev.createdAt,axisTitle:ax.title,file:null};
+        if(ev.file&&ev.file.blob instanceof Blob){
+          out.file={name:ev.file.name,type:ev.file.type,size:ev.file.size,dataUrl:await blobToDataURL(ev.file.blob)};
+        }
+        return out;
+      }));
+    }
+    const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json;charset=utf-8"});
+    download(blob,publish?"portfolio.json":"ملف-الإنجاز-المهني-"+new Date().toISOString().slice(0,10)+".json");
+    showAlert(publish
+      ?"تم تنزيل portfolio.json — ضعه في المجلد نفسه مع index.html و vercel.json ثم ارفع المجلد على Vercel. تنبيه: كل من لديه الرابط يستطيع الاطلاع على محتواه."
+      :"تم تنزيل النسخة الاحتياطية بنجاح — احفظ الملف في مكان آمن. المرفقات مُضمّنة داخل ملف JSON بصيغة Data URL.");
+  }catch(err){
+    showAlert("تعذر إنشاء النسخة الاحتياطية"+(err&&err.message?": "+safeText(err.message,80):"")+".");
+  }finally{
+    btn.disabled=false;btn.textContent=label;
+  }
+}
+function restoreBackup(file){
+  if(!file)return;
+  if(file.size>80*1024*1024){showAlert("حجم ملف النسخة كبير جداً (أكثر من 80 ميجابايت).");return;}
+  const fr=new FileReader();
+  fr.onload=function(){
+    let data;
+    try{data=JSON.parse(String(fr.result));}
+    catch(e){showAlert("الملف ليس بصيغة JSON صحيحة.");return;}
+    if(!data||typeof data!=="object"||(!data.evidence&&!data.teacher)){
+      showAlert("بنية الملف غير معروفة — يبدو أنه ليس نسخة احتياطية من «ملف الإنجاز المهني».");return;
+    }
+    if(data.app&&data.app!==APP_ID)
+      showAlert("تحذير: قد يكون الملف من نسخة مختلفة ("+safeText(data.app,40)+") — سيتم محاولة الاستعادة.");
+    if(!confirm("سيتم استبدال جميع البيانات الحالية ببيانات النسخة الاحتياطية. هل تريد المتابعة؟"))return;
+    let skipped=0;
+    const rec={teacher:data.teacher||{},evidence:{}};
+    Object.keys(data.evidence||{}).forEach(k=>{
+      const list=data.evidence[k];
+      if(!Array.isArray(list))return;
+      rec.evidence[k]=list.map(ev=>{
+        if(!ev||typeof ev!=="object")return null;
+        const item={id:safeText(ev.id,60)||uid(),title:safeText(ev.title,300),desc:safeText(ev.desc,4000),
+          link:isSafeLink(ev.link)?ev.link.trim():"",createdAt:Number(ev.createdAt)||Date.now()};
+        if(ev.file&&typeof ev.file.dataUrl==="string"){
+          const blob=dataURLToBlob(ev.file.dataUrl);
+          if(blob&&isAllowedType(blob.type)&&blob.size<=MAX_FILE){
+            item.file={name:safeText(ev.file.name,160)||"ملف",type:blob.type,size:blob.size,blob:blob};
+          }else skipped++;
+        }else if(ev.file)skipped++;
+        return item;
+      }).filter(Boolean);
+    });
+    hydrate(rec);buildTeacherFields();renderAll();scheduleSave();
+    let msg="تمت استعادة النسخة الاحتياطية بنجاح — "+totalEvidence()+" شاهداً.";
+    if(skipped>0)msg+=" تم تجاهل "+skipped+" مرفق (نوع غير مدعوم أو حجم أكبر من 10 ميجابايت).";
+    showAlert(msg);
+  };
+  fr.onerror=function(){showAlert("تعذر قراءة ملف النسخة الاحتياطية.");};
+  fr.readAsText(file,"utf-8");
+}
+$("#btnRestore").addEventListener("click",()=>$("#restoreFile").click());
+$("#restoreFile").addEventListener("change",e=>{
+  const f=e.target.files&&e.target.files[0];
+  if(f)restoreBackup(f);
+  e.target.value="";
+});
+$("#btnBackup").addEventListener("click",()=>exportBackup(false));
+
+/* ===================== الطباعة ===================== */
+let prePrintOpen=null;
+function openAllDetails(){
+  if(prePrintOpen)return;
+  prePrintOpen=$$("#axesList details.axis").map(d=>d.open);
+  $$("#axesList details.axis").forEach(d=>{d.open=true;});
+}
+function restoreDetails(){
+  if(!prePrintOpen)return;
+  const ds=$$("#axesList details.axis");
+  ds.forEach((d,i)=>{d.open=prePrintOpen[i]===undefined?true:prePrintOpen[i];});
+  prePrintOpen=null;
+}
+window.addEventListener("beforeprint",openAllDetails);
+window.addEventListener("afterprint",restoreDetails);
+function doPrint(){
+  openAllDetails();
+  setTimeout(()=>{try{window.print();}catch(e){}setTimeout(restoreDetails,900);},80);
+}
+$("#btnPrint").addEventListener("click",doPrint);
+$("#roPrint").addEventListener("click",doPrint);
+$("#fabPrint").addEventListener("click",doPrint);
+
+/* ===================== التهيئة ===================== */
+function detectStorage(){
+  try{localStorage.setItem("__t","1");localStorage.removeItem("__t");}
+  catch(e){
+    storageBroken=true;
+    showAlert("يبدو أن المتصفح في وضع التصفح الخفي أو أن التخزين معطّل — قد لا يتم الحفظ الدائم. ننصح بتنزيل نسخة احتياطية أو إنشاء رابط مشاركة.");
+  }
+}
+/* لا يُكتب عند الإغلاق إلا إذا كان هناك تعديل ينتظر الحفظ */
+window.addEventListener("beforeunload",()=>{if(!READONLY&&saveTimer){clearTimeout(saveTimer);persistNow();}});
+window.addEventListener("hashchange",()=>location.reload());
+
+/* النسخة المنشورة على الموقع (portfolio.json) */
+async function loadPublished(){
+  const r=await fetch("portfolio.json",{cache:"no-store"});
+  if(!r.ok)throw new Error("لم يُنشر ملف البيانات بعد");
+  const data=await r.json();
+  hydrate(data);
+  return data.exportedAt;
+}
+
+async function init(){
+  const isView=new URLSearchParams(location.search).has("view");
+  if(isView||readHashPayload()){
+    READONLY=true;
+    document.body.classList.add("readonly","viewfail"); /* يُخفى المحتوى حتى يكتمل التحميل */
+    $("#roBanner").style.display="flex";
+    $("#roDesc").textContent="… جارٍ تحميل الملف";
+    let publishedAt=null, ok=false;
+    if(readHashPayload())ok=await applySharedView();
+    else{
+      try{publishedAt=await loadPublished();ok=true;}
+      catch(err){showAlert("تعذر تحميل الملف المنشور. تأكد من رفع portfolio.json مع الموقع، ثم حدّث الصفحة.");}
+    }
+    if(!ok){$("#roDesc").textContent="تعذر عرض الملف.";return;}
+    document.body.classList.remove("viewfail");
+    $("#fabWrap").style.display="flex";
+    $("#roDesc").textContent=(publishedAt?"آخر تحديث: "+fmtDate(publishedAt)+" — ":"")+
+      "إجمالي الشواهد: "+totalEvidence();
+    buildAxes();buildTeacherFields();renderAll();
+    $$("#axesList details.axis").forEach(d=>{d.open=true;});
+  }else{
+    buildAxes();buildTeacherFields();renderAll();
+    detectStorage();
+    await loadState();
+    buildTeacherFields();renderAll();
+    if(!storageBroken){
+      saveStateEl.className="";
+      saveStateEl.textContent=totalEvidence()?"✓ تم تحميل بياناتك المحفوظة":"الحفظ التلقائي مُفعّل";
+    }
+  }
+}
+init().catch(()=>{});
+})();
+</script>
+</body>
+</html>
