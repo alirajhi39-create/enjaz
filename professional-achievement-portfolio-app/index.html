@@ -332,7 +332,32 @@ input[type=file]{font-family:inherit;font-size:.84rem;padding:8px;}
 .sig-row{display:flex;gap:18px;justify-content:space-between;margin-top:26px;font-size:.82rem;color:var(--muted);}
 .sig-row div{flex:1;text-align:center;}
 .sig-row .sig-line{border-top:1px solid var(--border);padding-top:7px;margin-top:26px;height:0;}
-.sig-row .sig-label{border-top:1px solid var(--gold-400);padding-top:7px;margin-top:30px;}
+.sig-row .sig-label{border-top:1px solid var(--gold-400);padding-top:7px;margin-top:4px;}
+.sig-img{height:70px;display:flex;align-items:flex-end;justify-content:center;}
+.sig-img img,.sig-box img{max-width:100%;max-height:100%;object-fit:contain;}
+
+/* تكبير الصور */
+.thumb img{cursor:zoom-in;}
+#lightbox{position:fixed;inset:0;z-index:400;background:rgba(3,20,16,.94);display:none;overflow:auto;padding:60px 16px 16px;text-align:center;}
+#lightbox.show{display:flex;}
+#lightbox img{margin:auto;max-width:100%;max-height:calc(100vh - 80px);cursor:zoom-in;border-radius:8px;}
+#lightbox.zoomed img{max-width:none;max-height:none;width:200%;cursor:zoom-out;}
+#lightbox button{position:fixed;top:12px;left:12px;background:#fff;color:var(--green-800);}
+
+/* لوحة التحكم والقفل */
+body.locked>*:not(#lockScreen):not(svg){display:none !important;}
+#lockScreen{display:none;min-height:100vh;align-items:center;justify-content:center;padding:18px;}
+body.locked #lockScreen{display:flex;}
+.lock-box{background:#fff;border:1px solid var(--border);border-top:5px solid var(--gold-500);border-radius:18px;box-shadow:var(--shadow-md);padding:28px;width:100%;max-width:380px;text-align:center;}
+.lock-box .logo{margin:0 auto 10px;}
+.lock-box input{width:100%;text-align:center;font-size:1.4rem;letter-spacing:8px;padding:10px;border:1px solid var(--border);border-radius:11px;direction:ltr;}
+.lock-box button{width:100%;justify-content:center;margin-top:12px;}
+.sig-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;}
+.sig-card{border:1px solid var(--border);border-radius:12px;padding:14px;background:#fcfdfc;}
+.sig-card h3{margin:0 0 8px;font-size:.95rem;color:var(--green-800);}
+.sig-box{height:90px;border:1px dashed var(--gold-400);border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.8rem;margin-bottom:10px;padding:4px;}
+.dash-axes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;}
+.dash-axes button{padding:5px 12px;font-size:.78rem;}
 
 /* ================= نافذة المشاركة ================= */
 .modal{
@@ -429,7 +454,8 @@ footer.site-foot b{color:var(--green-800);}
   .cover-table{font-size:12px;}
   .cover-table td{padding:7px 6px;}
   .cover-table td.k{background:#f4f7f5 !important;}
-  .sig-row .sig-label{margin-top:26px;}
+  .sig-row .sig-label{margin-top:4px;}
+  #lightbox,#lockScreen{display:none !important;}
 
   /* ترويسة مستند الطباعة */
   .print-doc-head{
@@ -575,6 +601,33 @@ footer.site-foot b{color:var(--green-800);}
     </div>
   </div>
 
+  <!-- ============ لوحة تحكم المعلم ============ -->
+  <section class="card editor-only noprint" id="dashboard">
+    <div class="card-head">
+      <div class="card-ico">⚙️</div>
+      <h2>لوحة تحكم المعلم</h2>
+      <div class="spacer"></div>
+      <button class="btn btn-ghost btn-sm" id="btnLock" type="button">🔒 قفل اللوحة</button>
+    </div>
+    <div class="card-rule"></div>
+    <p class="hint" id="dashHint"></p>
+    <div class="dash-axes" id="dashAxes"></div>
+    <div class="sig-grid">
+      <div class="sig-card">
+        <h3>توقيع المعلم</h3>
+        <div class="sig-box" id="prevTeacher"></div>
+        <label class="btn btn-primary btn-sm">⬆️ رفع التوقيع<input type="file" accept="image/*" data-sig="teacher" hidden></label>
+        <button class="btn btn-danger" type="button" data-sigdel="teacher">حذف</button>
+      </div>
+      <div class="sig-card">
+        <h3>توقيع مدير المدرسة</h3>
+        <div class="sig-box" id="prevManager"></div>
+        <label class="btn btn-primary btn-sm">⬆️ رفع التوقيع<input type="file" accept="image/*" data-sig="manager" hidden></label>
+        <button class="btn btn-danger" type="button" data-sigdel="manager">حذف</button>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ بيانات المعلم (محرر) ============ -->
   <section class="card editor-only" id="teacherCard">
     <div class="card-head">
@@ -629,9 +682,9 @@ footer.site-foot b{color:var(--green-800);}
         <table class="cover-table" id="coverTable"></table>
         <div class="cover-foot" id="coverFoot"></div>
         <div class="sig-row">
-          <div><div class="sig-label">توقيع المعلم</div></div>
-          <div><div class="sig-label">مدير المدرسة</div></div>
-          <div><div class="sig-label">المشرف التربوي</div></div>
+          <div><div class="sig-img" id="sigTeacher"></div><div class="sig-label">توقيع المعلم</div></div>
+          <div><div class="sig-img" id="sigManager"></div><div class="sig-label">مدير المدرسة</div></div>
+          <div><div class="sig-img"></div><div class="sig-label">المشرف التربوي</div></div>
         </div>
       </div>
     </div>
@@ -662,6 +715,24 @@ footer.site-foot b{color:var(--green-800);}
 </footer>
 
 
+
+<!-- ============ تكبير الصور ============ -->
+<div id="lightbox" role="dialog" aria-label="تكبير الصورة">
+  <button type="button" id="lbClose">✕ إغلاق</button>
+  <img id="lbImg" alt="">
+</div>
+
+<!-- ============ قفل لوحة المعلم ============ -->
+<div id="lockScreen">
+  <form class="lock-box" id="lockForm">
+    <svg class="logo logo-lg" aria-hidden="true"><use href="#moj"/></svg>
+    <h2 style="color:var(--green-800);margin:0 0 4px">لوحة تحكم المعلم</h2>
+    <p class="hint">أدخل الرقم السري للمتابعة</p>
+    <input type="password" id="pinInput" inputmode="numeric" maxlength="6" autocomplete="off" aria-label="الرقم السري">
+    <p class="form-msg err" id="pinMsg" role="alert"></p>
+    <button class="btn btn-primary" type="submit">دخول</button>
+  </form>
+</div>
 
 <!-- ============ نافذة Google Drive ============ -->
 <div class="modal" id="driveModal">
@@ -759,7 +830,7 @@ const AXES=[
 ].map((t,i)=>({id:String(i+1),num:i+1,title:t}));
 
 /* ===================== الحالة ===================== */
-const emptyState=()=>({teacher:{name:"",school:"",subject:"",admin:"",classes:"",year:""},evidence:{}});
+const emptyState=()=>({teacher:{name:"",school:"",subject:"",admin:"",classes:"",year:""},evidence:{},signatures:{teacher:"",manager:""}});
 let state=emptyState();
 let READONLY=false;
 
@@ -919,6 +990,7 @@ async function loadState(){
 function hydrate(rec){
   const next=emptyState();
   next.rev=Number(rec.rev)||0;next.dirty=!!rec.dirty;
+  ["teacher","manager"].forEach(k=>{const s=rec.signatures&&rec.signatures[k];if(isSignature(s))next.signatures[k]=s;});
   if(rec.teacher&&typeof rec.teacher==="object"){
     TEACHER_FIELDS.forEach(f=>{next.teacher[f.key]=safeText(rec.teacher[f.key],300);});
   }
@@ -1080,7 +1152,7 @@ function renderAxis(axisId){
     let media="";
     if(ev.file&&u){
       if(/^image\//i.test(ev.file.type)){
-        media='<div class="thumb"><img src="'+u+'" alt="'+esc(ev.title)+'"></div>';
+        media='<div class="thumb"><img src="'+u+'" alt="'+esc(ev.title)+'" tabindex="0" role="button" title="اضغط للتكبير"></div>';
       }else if(String(ev.file.type).toLowerCase()==="application/pdf"){
         media='<div class="pdf-box"><span class="pdf-ico">PDF</span><span>ملف مرفق: '+esc(ev.file.name)+' ('+fmtSize(ev.file.size)+')</span>'+
               '<a class="link-chip" href="'+u+'" target="_blank" rel="noopener noreferrer">فتح ملف PDF ↗</a></div>';
@@ -1105,6 +1177,7 @@ function totalEvidence(){
   return Object.keys(state.evidence).reduce((s,k)=>s+(state.evidence[k]||[]).length,0);
 }
 function renderCover(){
+  renderSignatures();
   $("#coverTable").innerHTML=TEACHER_FIELDS.map(f=>
     '<tr><td class="k">'+esc(f.label)+'</td><td class="v">'+(state.teacher[f.key]?esc(state.teacher[f.key]):"—")+'</td></tr>').join("");
   $("#coverFoot").textContent=(state.teacher.year?"العام الدراسي: "+state.teacher.year+" · ":"")+
@@ -1323,7 +1396,7 @@ async function cloudPush(force){
         evidence[ax.id].push({id:ev.id,title:ev.title,desc:ev.desc,link:ev.link,createdAt:ev.createdAt,file:file});
       }
     }
-    const res=await drivePost(cfg,{action:"save",force:force,baseRev:state.rev||0,data:{teacher:state.teacher,evidence:evidence}});
+    const res=await drivePost(cfg,{action:"save",force:force,baseRev:state.rev||0,data:{teacher:state.teacher,evidence:evidence,signatures:state.signatures}});
     if(res.conflict){
       cloudStatus("⚠ في Drive نسخة مختلفة — افتح «ربط Google Drive» واختر التحميل أو الاستبدال",true);
       showAlert("لم تُرفع تعديلاتك: في Drive نسخة مختلفة (من جهاز آخر). افتح «ربط Google Drive» واختر أيّ النسختين تعتمد.");
@@ -1371,7 +1444,7 @@ async function applyCloud(data){
   cloudStatus("☁️ ✓ محمّل من Drive");
   await fetchRemoteFiles(getCfg().id);
 }
-const hasContent=()=>totalEvidence()>0||Object.values(state.teacher).some(Boolean);
+const hasContent=()=>totalEvidence()>0||Object.values(state.teacher).some(Boolean)||Object.values(state.signatures).some(Boolean);
 
 async function cloudSync(){
   const cfg=getCfg();
@@ -1457,7 +1530,7 @@ async function exportBackup(forPublish){
   const btn=$(publish?"#btnPublish":"#btnBackup"), label=btn.textContent;
   btn.disabled=true;btn.textContent="… جارٍ التجهيز";
   try{
-    const data={app:APP_ID,version:APP_VER,exportedAt:new Date().toISOString(),teacher:{},evidence:{}};
+    const data={app:APP_ID,version:APP_VER,exportedAt:new Date().toISOString(),teacher:{},evidence:{},signatures:state.signatures};
     TEACHER_FIELDS.forEach(f=>data.teacher[f.key]=state.teacher[f.key]||"");
     for(const ax of AXES){
       data.evidence[ax.id]=await Promise.all((state.evidence[ax.id]||[]).map(async ev=>{
@@ -1494,7 +1567,7 @@ function restoreBackup(file){
       showAlert("تحذير: قد يكون الملف من نسخة مختلفة ("+safeText(data.app,40)+") — سيتم محاولة الاستعادة.");
     if(!confirm("سيتم استبدال جميع البيانات الحالية ببيانات النسخة الاحتياطية. هل تريد المتابعة؟"))return;
     let skipped=0;
-    const rec={teacher:data.teacher||{},evidence:{},rev:state.rev};
+    const rec={teacher:data.teacher||{},evidence:{},signatures:data.signatures,rev:state.rev};
     Object.keys(data.evidence||{}).forEach(k=>{
       const list=data.evidence[k];
       if(!Array.isArray(list))return;
@@ -1559,6 +1632,78 @@ function detectStorage(){
     showAlert("يبدو أن المتصفح في وضع التصفح الخفي أو أن التخزين معطّل — قد لا يتم الحفظ الدائم. ننصح بتنزيل نسخة احتياطية أو إنشاء رابط مشاركة.");
   }
 }
+/* ===================== التوقيعات ولوحة التحكم ===================== */
+function isSignature(s){return typeof s==="string"&&s.length<1500000&&/^data:image\/png;base64,[A-Za-z0-9+\/=]+$/.test(s);}
+function renderSignatures(){
+  [["teacher","Teacher"],["manager","Manager"]].forEach(([k,n])=>{
+    const s=state.signatures[k], img=s?'<img src="'+s+'" alt="التوقيع">':"";
+    $("#sig"+n).innerHTML=img;
+    $("#prev"+n).innerHTML=img||"لم يُرفع توقيع";
+  });
+  const empty=AXES.filter(a=>!(state.evidence[a.id]||[]).length);
+  $("#dashHint").textContent="الشواهد: "+totalEvidence()+" — "+(empty.length?"محاور تنقصها شواهد (اضغط للانتقال):":"جميع المحاور مغطّاة ✓");
+  $("#dashAxes").innerHTML=empty.map(a=>'<button type="button" class="btn btn-ghost" data-go="'+a.id+'">'+a.num+". "+esc(a.title)+'</button>').join("");
+}
+/* تصغير الصورة وإزالة الخلفية البيضاء */
+function readSignature(file){
+  return new Promise((resolve,reject)=>{
+    const url=URL.createObjectURL(file), img=new Image();
+    img.onload=()=>{
+      const k=Math.min(1,500/img.width,220/img.height), c=document.createElement("canvas");
+      c.width=Math.max(1,Math.round(img.width*k));c.height=Math.max(1,Math.round(img.height*k));
+      const x=c.getContext("2d");x.drawImage(img,0,0,c.width,c.height);
+      const d=x.getImageData(0,0,c.width,c.height), p=d.data;
+      for(let i=0;i<p.length;i+=4)if(p[i]>185&&p[i+1]>185&&p[i+2]>185)p[i+3]=0;
+      x.putImageData(d,0,0);URL.revokeObjectURL(url);resolve(c.toDataURL("image/png"));
+    };
+    img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error("تعذر قراءة الصورة"));};
+    img.src=url;
+  });
+}
+$$("[data-sig]").forEach(input=>input.addEventListener("change",async ()=>{
+  const f=input.files[0];input.value="";
+  if(!f)return;
+  try{
+    if(f.size>MAX_FILE)throw new Error("الصورة أكبر من 10 ميجابايت");
+    state.signatures[input.dataset.sig]=await readSignature(f);
+    renderCover();scheduleSave();
+  }catch(err){showAlert(err.message);}
+}));
+$("#dashboard").addEventListener("click",e=>{
+  const del=e.target.closest("[data-sigdel]"), go=e.target.closest("[data-go]");
+  if(del&&state.signatures[del.dataset.sigdel]&&confirm("حذف التوقيع؟")){
+    state.signatures[del.dataset.sigdel]="";renderCover();scheduleSave();
+  }
+  if(go){const d=$("#axis_"+go.dataset.go);d.open=true;d.scrollIntoView({behavior:"smooth"});}
+});
+
+/* القفل بالرقم السري */
+const PIN="139613";
+function isUnlocked(){try{return sessionStorage.getItem("unlocked")==="1";}catch(e){return false;}}
+function lock(){
+  try{sessionStorage.removeItem("unlocked");}catch(e){}
+  $$(".modal").forEach(m=>m.classList.remove("show"));
+  document.body.classList.add("locked");
+}
+$("#btnLock").addEventListener("click",lock);
+$("#lockForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  if($("#pinInput").value===PIN){
+    try{sessionStorage.setItem("unlocked","1");}catch(err){}
+    document.body.classList.remove("locked");$("#pinMsg").textContent="";
+  }else $("#pinMsg").textContent="الرقم السري غير صحيح";
+  $("#pinInput").value="";
+});
+
+/* تكبير الصور */
+const lightbox=$("#lightbox");
+function openLightbox(img){$("#lbImg").src=img.src;$("#lbImg").alt=img.alt;lightbox.classList.remove("zoomed");lightbox.classList.add("show");}
+function closeLightbox(){lightbox.classList.remove("show");}
+$("#axesList").addEventListener("click",e=>{if(e.target.matches(".thumb img"))openLightbox(e.target);});
+$("#axesList").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches(".thumb img"))openLightbox(e.target);});
+lightbox.addEventListener("click",e=>{if(e.target.id==="lbImg")lightbox.classList.toggle("zoomed");else closeLightbox();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeLightbox();});
+
 /* لا يُكتب عند الإغلاق إلا إذا كان هناك تعديل ينتظر الحفظ */
 window.addEventListener("beforeunload",()=>{if(!READONLY&&saveTimer){clearTimeout(saveTimer);persistNow();}});
 window.addEventListener("hashchange",()=>location.reload());
@@ -1590,6 +1735,7 @@ async function init(){
     $$("#axesList details.axis").forEach(d=>{d.open=true;});
     if(viewId)await fetchRemoteFiles(viewId);
   }else{
+    if(!isUnlocked())document.body.classList.add("locked");
     buildAxes();buildTeacherFields();renderAll();
     detectStorage();
     await loadState();
