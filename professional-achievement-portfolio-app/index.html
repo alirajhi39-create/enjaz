@@ -589,9 +589,8 @@ footer.site-foot b{color:var(--green-800);}
 
     <div class="actions">
       <button class="btn btn-primary" id="btnPrint" type="button">🖨️ طباعة / حفظ PDF</button>
-      <button class="btn btn-gold" id="btnPublish" type="button">🌐 تنزيل ملف النشر (portfolio.json)</button>
+      <button class="btn btn-gold" id="btnDrive" type="button">☁️ ربط Google Drive</button>
       <button class="btn btn-gold" id="btnManager" type="button">👁️ نسخ رابط المدير</button>
-      <button class="btn btn-ghost" id="btnShare" type="button">🔗 رابط سريع (للمرفقات الصغيرة)</button>
       <button class="btn btn-ghost" id="btnBackup" type="button">⬇️ تنزيل نسخة احتياطية</button>
       <button class="btn btn-ghost" id="btnRestore" type="button">⬆️ استعادة نسخة</button>
       <input type="file" id="restoreFile" accept="application/json,.json" hidden>
@@ -599,6 +598,7 @@ footer.site-foot b{color:var(--green-800);}
 
     <div class="statusbar">
       <span id="saveState" class="warn">… جاهز</span>
+      <span id="cloudState">☁️ Drive غير مربوط</span>
       <div class="chips" id="statChips"></div>
     </div>
   </section>
@@ -658,10 +658,40 @@ footer.site-foot b{color:var(--green-800);}
 </div>
 
 <footer class="site-foot noprint">
-  <b>ملف الإنجاز المهني للمعلم</b> · أداة توثيق الشواهد المهنية — التخزين محلي في متصفحك (IndexedDB) ولا تُرسل أي بيانات إلى أي خادم.
+  <b>ملف الإنجاز المهني للمعلم</b> · أداة توثيق الشواهد المهنية — يُحفظ الملف في متصفحك، وفي Google Drive الخاص بك عند ربطه.
 </footer>
 
 
+
+<!-- ============ نافذة Google Drive ============ -->
+<div class="modal" id="driveModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>☁️ التخزين في Google Drive</h3>
+      <p>يُحفظ الملف ومرفقاته في مجلد داخل حسابك</p>
+    </div>
+    <div class="modal-body">
+      <div class="field">
+        <label for="driveUrl">رابط تطبيق الويب (ينتهي بـ /exec)</label>
+        <input type="text" id="driveUrl" dir="ltr" autocomplete="off" placeholder="https://script.google.com/macros/s/.../exec">
+      </div>
+      <div class="field" style="margin-top:12px">
+        <label for="driveKey">كلمة السر التي كتبتها في السكربت</label>
+        <input type="password" id="driveKey" autocomplete="off">
+      </div>
+      <p class="form-msg" id="driveMsg" role="status"></p>
+      <div class="actions" style="margin-top:8px">
+        <button class="btn btn-ghost btn-sm" id="drivePull" type="button">⬇️ تحميل نسخة Drive إلى هذا الجهاز</button>
+        <button class="btn btn-ghost btn-sm" id="drivePush" type="button">⬆️ استبدال نسخة Drive ببيانات هذا الجهاز</button>
+        <button class="btn btn-danger" id="driveOff" type="button">فصل هذا الجهاز</button>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-gold btn-sm" id="driveConnect" type="button">ربط ومزامنة</button>
+      <button class="btn btn-ghost btn-sm" id="driveClose" type="button">إغلاق</button>
+    </div>
+  </div>
+</div>
 
 <!-- ============ نافذة المشاركة ============ -->
 <div class="modal" id="shareModal">
@@ -820,6 +850,7 @@ function baseURL(){return location.href.split("#")[0];}
 /* ===================== حالة الحفظ والتنبيه ===================== */
 const saveStateEl=$("#saveState"), alertBar=$("#alertBar"), alertText=$("#alertText");
 let saveTimer=null, okTimer=null, storageBroken=false;
+let cloudTimer=null, cloudBusy=false, cloudReady=false, changeCount=0, filesPending=0;
 function showAlert(m){alertText.textContent=m;alertBar.classList.add("show");}
 function hideAlert(){alertBar.classList.remove("show");}
 $("#alertClose").addEventListener("click",hideAlert);
@@ -865,6 +896,7 @@ async function persistNow(){
 }
 function scheduleSave(){
   if(READONLY)return;
+  state.dirty=true;changeCount++;scheduleCloud();
   clearTimeout(saveTimer);
   saveStateEl.className="";saveStateEl.textContent="… جارٍ الحفظ";
   saveTimer=setTimeout(()=>{saveTimer=null;persistNow();},700);
@@ -886,6 +918,7 @@ async function loadState(){
 /* ===================== تحويل البيانات إلى الحالة ===================== */
 function hydrate(rec){
   const next=emptyState();
+  next.rev=Number(rec.rev)||0;next.dirty=!!rec.dirty;
   if(rec.teacher&&typeof rec.teacher==="object"){
     TEACHER_FIELDS.forEach(f=>{next.teacher[f.key]=safeText(rec.teacher[f.key],300);});
   }
@@ -905,8 +938,10 @@ function hydrate(rec){
         if(ev.file){
           if(ev.file.blob instanceof Blob){
             if(isAllowedType(ev.file.blob.type)&&ev.file.blob.size<=MAX_FILE){
-              item.file={name:safeText(ev.file.name,160)||"ملف",type:ev.file.blob.type,size:ev.file.blob.size,blob:ev.file.blob};
+              item.file={name:safeText(ev.file.name,160)||"ملف",type:ev.file.blob.type,size:ev.file.blob.size,blob:ev.file.blob,driveId:ev.file.driveId};
             }
+          }else if(typeof ev.file.driveId==="string"&&isAllowedType(ev.file.type)){
+            item.file={name:safeText(ev.file.name,160)||"ملف",type:ev.file.type,size:Number(ev.file.size)||0,driveId:safeText(ev.file.driveId,120)};
           }else if(typeof ev.file.dataUrl==="string"&&ev.file.dataUrl.indexOf("data:")===0){
             const blob=dataURLToBlob(ev.file.dataUrl);
             if(blob&&isAllowedType(blob.type)&&blob.size<=MAX_FILE){
@@ -1051,6 +1086,7 @@ function renderAxis(axisId){
               '<a class="link-chip" href="'+u+'" target="_blank" rel="noopener noreferrer">فتح ملف PDF ↗</a></div>';
       }
     }
+    if(ev.file&&!u)media='<div class="pdf-box">⏳ المرفق لم يُحمَّل بعد من Drive: '+esc(ev.file.name)+'</div>';
     const link=ev.link?'<a class="link-chip" href="'+esc(ev.link)+'" target="_blank" rel="noopener noreferrer">🔗 الرابط الخارجي ↗</a>':"";
     const fileName=ev.file?'<span class="chip">'+esc(ev.file.name)+' · '+fmtSize(ev.file.size)+'</span>':"";
     return '<article class="ev-card" data-card="'+esc(ev.id)+'">'+
@@ -1096,7 +1132,7 @@ function renderStats(){
   $("#statChips").innerHTML=
     '<span class="chip">إجمالي الشواهد: <strong>'+total+'</strong></span>'+
     '<span class="chip">محاور مُغطّاة: <strong>'+covered+'/'+AXES.length+'</strong></span>'+
-    '<span class="chip">التخزين: <strong>IndexedDB محلي</strong></span>';
+    '<span class="chip">التخزين: <strong>'+(getCfg()?"الجهاز + Google Drive":"هذا الجهاز")+'</strong></span>';
   /* لوحة التقدّم */
   $("#progressGrid").innerHTML=AXES.map(ax=>{
     const c=(state.evidence[ax.id]||[]).length;
@@ -1187,7 +1223,7 @@ async function applySharedView(){
 const shareModal=$("#shareModal");
 function openModal(){shareModal.classList.add("show");}
 function closeModal(){shareModal.classList.remove("show");}
-$("#btnShare").addEventListener("click",openModal);
+
 $("#btnCloseShare").addEventListener("click",closeModal);
 shareModal.addEventListener("click",e=>{if(e.target===shareModal)closeModal();});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal();});
@@ -1235,22 +1271,184 @@ function fallbackCopy(text,done){
   }catch(e){showAlert("تعذر النسخ تلقائياً — حدّد الرابط يدوياً وانسخه.");}
 }
 
-/* ===================== النشر على Vercel ورابط المدير ===================== */
-$("#btnPublish").addEventListener("click",()=>exportBackup(true));
-$("#btnManager").addEventListener("click",async ()=>{
-  if(!/^https?:$/.test(location.protocol)){
-    showAlert("انشر الموقع على Vercel أولاً، ثم افتحه من رابطه واضغط هذا الزر.");return;
-  }
-  const link=location.origin+location.pathname+"?view";
+/* ===================== Google Drive ===================== */
+const CFG_KEY="driveCfg";
+function getCfg(){try{return JSON.parse(localStorage.getItem(CFG_KEY));}catch(e){return null;}}
+const execURL=id=>"https://script.google.com/macros/s/"+id+"/exec";
+const deploymentId=u=>{const m=/^https:\/\/script\.google\.com\/(?:a\/(?:macros\/)?[^\/]+\/)?(?:macros\/)?s\/([\w-]+)\/exec/.exec(String(u).trim());return m?m[1]:null;};
+
+async function driveRequest(url,options){
+  const r=await fetch(url,options);
+  let j;
+  try{j=await r.json();}
+  catch(e){throw new Error("رد غير متوقع من Google — تأكد أن Who has access = Anyone");}
+  if(!j.ok&&!j.conflict)throw new Error(j.error||"فشل الطلب");
+  return j;
+}
+/* النوع text/plain يتجنب طلب CORS التمهيدي الذي لا يدعمه Apps Script */
+const drivePost=(cfg,body)=>driveRequest(execURL(cfg.id),{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({key:cfg.key},body))});
+const driveRead=id=>driveRequest(execURL(id)+"?t="+Date.now()).then(j=>j.data);
+
+function cloudStatus(text,bad){
+  const el=$("#cloudState");el.textContent=text;el.style.color=bad?"var(--danger)":"";
+  $("#driveMsg").textContent=text;$("#driveMsg").className="form-msg "+(bad?"err":"ok");
+}
+function scheduleCloud(){
+  if(!getCfg())return;
+  clearTimeout(cloudTimer);
+  cloudTimer=setTimeout(()=>cloudPush(false),2500);
+}
+async function cloudPush(force){
+  const cfg=getCfg();
+  if(!cfg||READONLY||!cloudReady)return;
+  if(cloudBusy){scheduleCloud();return;}
+  cloudBusy=true;
+  const startCount=changeCount;
   try{
-    const r=await fetch("portfolio.json",{cache:"no-store"});
-    if(!r.ok)throw new Error();
-    const d=await r.json();
-    copyToClipboard(link,true);
-    showAlert("رابط المدير: "+link+" — النسخة المنشورة بتاريخ "+fmtDate(d.exportedAt)+". إذا عدّلت بعد هذا التاريخ فأعد النشر.");
-  }catch(e){
-    showAlert("لم يُعثر على ملف portfolio.json في الموقع. نزّل «ملف النشر» وضعه بجانب index.html ثم أعد الرفع على Vercel.");
+    cloudStatus("☁️ جارٍ الرفع إلى Drive…");
+    const evidence={};
+    for(const ax of AXES){
+      const list=(state.evidence[ax.id]||[]).slice();
+      evidence[ax.id]=[];
+      for(const ev of list){
+        let file=null;
+        if(ev.file){
+          if(!ev.file.driveId){
+            const dataUrl=await blobToDataURL(ev.file.blob);
+            const up=await drivePost(cfg,{action:"upload",name:ev.file.name,type:ev.file.type,data:dataUrl.split(",")[1]});
+            ev.file.driveId=up.id;
+          }
+          file={name:ev.file.name,type:ev.file.type,size:ev.file.size,driveId:ev.file.driveId};
+        }
+        evidence[ax.id].push({id:ev.id,title:ev.title,desc:ev.desc,link:ev.link,createdAt:ev.createdAt,file:file});
+      }
+    }
+    const res=await drivePost(cfg,{action:"save",force:force,baseRev:state.rev||0,data:{teacher:state.teacher,evidence:evidence}});
+    if(res.conflict){
+      cloudStatus("⚠ في Drive نسخة مختلفة — افتح «ربط Google Drive» واختر التحميل أو الاستبدال",true);
+      showAlert("لم تُرفع تعديلاتك: في Drive نسخة مختلفة (من جهاز آخر). افتح «ربط Google Drive» واختر أيّ النسختين تعتمد.");
+      return;
+    }
+    state.rev=res.rev;
+    if(changeCount===startCount)state.dirty=false;
+    await persistNow();
+    cloudStatus("☁️ ✓ محفوظ في Drive");
+    if(changeCount!==startCount)scheduleCloud();
+  }catch(err){
+    cloudStatus("⚠ لم يُرفع إلى Drive: "+safeText(err.message,90),true);
+  }finally{cloudBusy=false;}
+}
+
+/* تنزيل المرفقات غير الموجودة على هذا الجهاز */
+async function fetchRemoteFiles(id){
+  const missing=[];
+  AXES.forEach(ax=>(state.evidence[ax.id]||[]).forEach(ev=>{
+    if(ev.file&&!ev.file.blob&&ev.file.driveId)missing.push({ax:ax.id,ev:ev});
+  }));
+  filesPending=missing.length;
+  let failed=0;
+  for(const m of missing){
+    try{
+      const j=await driveRequest(execURL(id)+"?action=file&id="+encodeURIComponent(m.ev.file.driveId));
+      const blob=dataURLToBlob("data:"+j.type+";base64,"+j.data);
+      if(!blob||!isAllowedType(blob.type))throw new Error("نوع غير مدعوم");
+      m.ev.file.blob=blob;
+      renderAxis(m.ax);
+    }catch(e){failed++;}
+    filesPending--;
   }
+  if(failed)showAlert("تعذر تحميل "+failed+" من المرفقات. حدّث الصفحة للمحاولة مرة أخرى.");
+  if(!READONLY&&missing.length)await persistNow();
+}
+
+async function applyCloud(data){
+  const local={};
+  Object.values(state.evidence).forEach(l=>l.forEach(ev=>{if(ev.file&&ev.file.driveId&&ev.file.blob)local[ev.file.driveId]=ev.file.blob;}));
+  hydrate(data);
+  Object.values(state.evidence).forEach(l=>l.forEach(ev=>{if(ev.file&&local[ev.file.driveId])ev.file.blob=local[ev.file.driveId];}));
+  buildTeacherFields();renderAll();
+  await persistNow();
+  cloudStatus("☁️ ✓ محمّل من Drive");
+  await fetchRemoteFiles(getCfg().id);
+}
+const hasContent=()=>totalEvidence()>0||Object.values(state.teacher).some(Boolean);
+
+async function cloudSync(){
+  const cfg=getCfg();
+  if(!cfg)return;
+  try{
+    cloudStatus("☁️ جارٍ المزامنة…");
+    const data=await driveRead(cfg.id);
+    cloudReady=true;
+    if(!data){
+      if(hasContent())await cloudPush(false);else cloudStatus("☁️ ✓ مربوط");
+    }else if(data.rev===state.rev){
+      if(state.dirty)await cloudPush(false);
+      else{cloudStatus("☁️ ✓ محفوظ في Drive");await fetchRemoteFiles(cfg.id);}
+    }else if(!state.dirty&&(state.rev||!hasContent())){
+      await applyCloud(data);
+    }else{
+      cloudStatus("⚠ في Drive نسخة مختلفة — افتح «ربط Google Drive» واختر التحميل أو الاستبدال",true);
+    }
+  }catch(err){
+    cloudReady=true;
+    cloudStatus("⚠ تعذر الاتصال بـ Drive: "+safeText(err.message,90),true);
+  }
+}
+
+const driveModal=$("#driveModal");
+$("#btnDrive").addEventListener("click",()=>{
+  const cfg=getCfg();
+  if(cfg){$("#driveUrl").value=execURL(cfg.id);$("#driveKey").value=cfg.key;}
+  driveModal.classList.add("show");
+});
+$("#driveClose").addEventListener("click",()=>driveModal.classList.remove("show"));
+$("#driveConnect").addEventListener("click",async ()=>{
+  const id=deploymentId($("#driveUrl").value), key=$("#driveKey").value;
+  if(!id){cloudStatus("الرابط غير صحيح — انسخ رابط Web app المنتهي بـ /exec",true);return;}
+  try{
+    cloudStatus("☁️ جارٍ التحقق…");
+    await drivePost({id:id,key:key},{action:"check"});
+    const old=getCfg();
+    if(!old||old.id!==id){
+      state.rev=0;
+      Object.values(state.evidence).forEach(l=>l.forEach(ev=>{if(ev.file&&ev.file.blob)delete ev.file.driveId;}));
+    }
+    localStorage.setItem(CFG_KEY,JSON.stringify({id:id,key:key}));
+    await cloudSync();
+  }catch(err){cloudStatus("⚠ "+safeText(err.message,120),true);}
+});
+$("#drivePull").addEventListener("click",async ()=>{
+  const cfg=getCfg();
+  if(!cfg){cloudStatus("اربط Drive أولاً",true);return;}
+  if(!confirm("ستُستبدل بيانات هذا الجهاز بنسخة Drive. متابعة؟"))return;
+  try{
+    const data=await driveRead(cfg.id);
+    if(!data){cloudStatus("لا توجد نسخة في Drive بعد",true);return;}
+    cloudReady=true;await applyCloud(data);
+  }catch(err){cloudStatus("⚠ "+safeText(err.message,120),true);}
+});
+$("#drivePush").addEventListener("click",()=>{
+  if(!getCfg()){cloudStatus("اربط Drive أولاً",true);return;}
+  if(!confirm("ستُستبدل نسخة Drive ببيانات هذا الجهاز. متابعة؟"))return;
+  cloudReady=true;cloudPush(true);
+});
+$("#driveOff").addEventListener("click",()=>{
+  localStorage.removeItem(CFG_KEY);clearTimeout(cloudTimer);
+  $("#driveUrl").value="";$("#driveKey").value="";
+  cloudStatus("☁️ Drive غير مربوط");
+});
+
+$("#btnManager").addEventListener("click",async ()=>{
+  const cfg=getCfg();
+  if(!cfg){showAlert("اربط Google Drive أولاً ثم انسخ رابط المدير.");return;}
+  if(!/^https?:$/.test(location.protocol)){showAlert("افتح الموقع من رابط Vercel ثم اضغط هذا الزر.");return;}
+  const link=location.origin+location.pathname+"?view="+cfg.id;
+  try{
+    if(!await driveRead(cfg.id)){showAlert("لا توجد بيانات في Drive بعد. انتظر ظهور «محفوظ في Drive» ثم أعد المحاولة.");return;}
+    copyToClipboard(link,true);
+    showAlert("تم نسخ رابط المدير: "+link+(state.dirty?" — تنبيه: لديك تعديلات لم تُرفع بعد.":""));
+  }catch(err){showAlert("تعذر الوصول إلى Drive: "+safeText(err.message,90));}
 });
 
 /* ===================== النسخ الاحتياطي ===================== */
@@ -1296,7 +1494,7 @@ function restoreBackup(file){
       showAlert("تحذير: قد يكون الملف من نسخة مختلفة ("+safeText(data.app,40)+") — سيتم محاولة الاستعادة.");
     if(!confirm("سيتم استبدال جميع البيانات الحالية ببيانات النسخة الاحتياطية. هل تريد المتابعة؟"))return;
     let skipped=0;
-    const rec={teacher:data.teacher||{},evidence:{}};
+    const rec={teacher:data.teacher||{},evidence:{},rev:state.rev};
     Object.keys(data.evidence||{}).forEach(k=>{
       const list=data.evidence[k];
       if(!Array.isArray(list))return;
@@ -1345,6 +1543,7 @@ function restoreDetails(){
 window.addEventListener("beforeprint",openAllDetails);
 window.addEventListener("afterprint",restoreDetails);
 function doPrint(){
+  if(filesPending>0){showAlert("ما زالت المرفقات تُحمَّل من Drive ("+filesPending+"). انتظر قليلاً ثم اطبع.");return;}
   openAllDetails();
   setTimeout(()=>{try{window.print();}catch(e){}setTimeout(restoreDetails,900);},80);
 }
@@ -1364,17 +1563,9 @@ function detectStorage(){
 window.addEventListener("beforeunload",()=>{if(!READONLY&&saveTimer){clearTimeout(saveTimer);persistNow();}});
 window.addEventListener("hashchange",()=>location.reload());
 
-/* النسخة المنشورة على الموقع (portfolio.json) */
-async function loadPublished(){
-  const r=await fetch("portfolio.json",{cache:"no-store"});
-  if(!r.ok)throw new Error("لم يُنشر ملف البيانات بعد");
-  const data=await r.json();
-  hydrate(data);
-  return data.exportedAt;
-}
-
 async function init(){
-  const isView=new URLSearchParams(location.search).has("view");
+  const params=new URLSearchParams(location.search);
+  const isView=params.has("view"), viewId=(params.get("view")||"").replace(/[^\w-]/g,"");
   if(isView||readHashPayload()){
     READONLY=true;
     document.body.classList.add("readonly","viewfail"); /* يُخفى المحتوى حتى يكتمل التحميل */
@@ -1383,8 +1574,12 @@ async function init(){
     let publishedAt=null, ok=false;
     if(readHashPayload())ok=await applySharedView();
     else{
-      try{publishedAt=await loadPublished();ok=true;}
-      catch(err){showAlert("تعذر تحميل الملف المنشور. تأكد من رفع portfolio.json مع الموقع، ثم حدّث الصفحة.");}
+      try{
+        if(!viewId)throw new Error("رابط قديم أو ناقص — اطلب من المعلم رابطاً جديداً");
+        const data=await driveRead(viewId);
+        if(!data)throw new Error("لم يُحفظ أي ملف بعد");
+        hydrate(data);publishedAt=data.exportedAt;ok=true;
+      }catch(err){showAlert("تعذر تحميل الملف: "+safeText(err.message,120));}
     }
     if(!ok){$("#roDesc").textContent="تعذر عرض الملف.";return;}
     document.body.classList.remove("viewfail");
@@ -1393,6 +1588,7 @@ async function init(){
       "إجمالي الشواهد: "+totalEvidence();
     buildAxes();buildTeacherFields();renderAll();
     $$("#axesList details.axis").forEach(d=>{d.open=true;});
+    if(viewId)await fetchRemoteFiles(viewId);
   }else{
     buildAxes();buildTeacherFields();renderAll();
     detectStorage();
@@ -1402,6 +1598,7 @@ async function init(){
       saveStateEl.className="";
       saveStateEl.textContent=totalEvidence()?"✓ تم تحميل بياناتك المحفوظة":"الحفظ التلقائي مُفعّل";
     }
+    await cloudSync();
   }
 }
 init().catch(()=>{});
